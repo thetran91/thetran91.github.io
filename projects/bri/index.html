@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Augmented Brain-Robot Interface (aBRI): Controlling Robots with SSVEP in Augmented Reality</title>
+  <meta name="description" content="Real-time EEG decoding to control ground robots and drones through flickering targets anchored in augmented reality. University of Technology Sydney.">
+  <meta property="og:image" content="https://thetran91.github.io/static/videos/bri/poster.jpg">
+  <link rel="icon" href="../../static/images/profile.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Castoro&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../../static/css/site.css">
+</head>
+<body class="proj">
+
+<div class="container narrow">
+  <div class="proj-hero">
+    <h1>Augmented Brain-Robot Interface: Controlling Robots with SSVEP in Augmented Reality</h1>
+    <div class="sub">Real-time EEG decoding for hands-free control of ground robots and drones</div>
+    <div class="authors"><a href="../../">Xuan-The Tran</a> and colleagues</div>
+    <div class="affil">Computational Intelligence and Brain-Computer Interface (CIBCI) Lab, University of Technology Sydney</div>
+    <div class="btns">
+      <a class="btn" href="#video"><i class="fa-solid fa-film"></i> Videos</a>
+      <a class="btn" href="https://www.youtube.com/watch?v=hs8hjdoSKNQ"><i class="fa-brands fa-youtube"></i> YouTube</a>
+      <a class="btn" href="#publications"><i class="fa-solid fa-file-lines"></i> Related papers</a>
+      <a class="btn" href="../../#projects"><i class="fa-solid fa-house"></i> All projects</a>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="teaser" id="video">
+    <video controls muted autoplay loop playsinline preload="metadata" poster="../../static/videos/bri/poster.jpg">
+      <source src="../../static/videos/bri/arena_robot.mp4" type="video/mp4">
+    </video>
+  </div>
+  <p class="caption">A user wearing an EEG cap and a head-mounted display steers a small ground robot through an arena by
+    looking at flickering targets shown in the headset.</p>
+</div>
+
+<div class="container narrow">
+  <section>
+    <h2>Overview</h2>
+    <p class="lead">
+      The aim of this project was to decode a person's EEG in real time and turn it into commands for a robot, so that
+      the robot can be directed without hands or voice. This matters for people with motor disabilities, and for
+      operators whose hands are busy. We used steady-state visual evoked potentials (SSVEP): each command is a target that
+      flickers at its own frequency, and looking at a target produces a matching rhythm over the visual cortex that a
+      decoder can recognise within a few seconds.
+    </p>
+    <p class="lead">
+      Instead of a fixed monitor, the flickering targets were shown on a smartphone or in augmented reality on a
+      Microsoft HoloLens&nbsp;2. In AR the targets are anchored to real-world surfaces, so the user can look at the robot
+      and the commands in the same view while moving. This "perspective" setting is harder for SSVEP decoding, because
+      target depth, layout and head motion all change the signal.
+    </p>
+    <div class="facts">
+      <div class="fact"><b>6 targets</b><span>flickering at 7.0–11.0 Hz</span></div>
+      <div class="fact"><b>Wet + dry EEG</b><span>64-ch LiveAmp, 8-ch Mentalab Explore</span></div>
+      <div class="fact"><b>Phone + AR</b><span>smartphone and HoloLens&nbsp;2 interfaces</span></div>
+      <div class="fact"><b>Robots + drones</b><span>ground robot in an arena, small drones indoors</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>System and paradigm</h2>
+    <figure class="fig">
+      <img src="../../static/images/bri/paradigm.jpg" alt="Interfaces and arena layout" loading="lazy" style="max-width:620px;margin:0 auto">
+      <figcaption>(A–B) Phone and head-mounted interfaces. (C) Arena with numbered waypoints and its top view.</figcaption>
+    </figure>
+    <div class="fig-grid">
+      <figure class="fig"><img src="../../static/images/bri/arena.jpg" alt="User controlling a robot in the arena" loading="lazy">
+        <figcaption>Experiment in the robotics arena.</figcaption></figure>
+      <figure class="fig"><img src="../../static/images/bri/hololens_pov.jpg" alt="HoloLens point of view" loading="lazy">
+        <figcaption>Room view (top) and the views through the headsets (bottom).</figcaption></figure>
+    </div>
+    <ul class="clean">
+      <li><b>Trial structure.</b> Rest (3 s), target cue (1 s), flicker (4 s); a 2 s window after onset is used for decoding.</li>
+      <li><b>Hardware.</b> Wet EEG with a 64-channel wireless LiveAmp (Brain Products), dry EEG with an 8-channel posterior
+          montage on a Mentalab Explore; stimuli built in Unity with the Mixed Reality Toolkit.</li>
+      <li><b>Decoding.</b> From training-free methods such as CCA to learned decoders, with attention to short calibration
+          and to running on embedded, low-power hardware.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Drones in augmented reality</h2>
+    <figure class="fig">
+      <video controls muted loop playsinline preload="metadata" poster="../../static/videos/bri/drone_poster.jpg">
+        <source src="../../static/videos/bri/hololens_drone.mp4" type="video/mp4">
+      </video>
+      <figcaption>Two users in AR headsets guide small drones to numbered waypoints. Top: the room. Bottom: what each user sees.</figcaption>
+    </figure>
+    <figure class="fig">
+      <div style="position:relative;padding-top:56.25%;border-radius:10px;overflow:hidden;border:1px solid var(--line)">
+        <iframe src="https://www.youtube-nocookie.com/embed/hs8hjdoSKNQ" title="Brain Robotics Interface"
+          style="position:absolute;inset:0;width:100%;height:100%;border:0"
+          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <figcaption>"Brain Robotics Interface", video published by the Australian Army on YouTube.</figcaption>
+    </figure>
+  </section>
+
+  <section id="publications">
+    <h2>Related publications</h2>
+    <ul class="pubs">
+      <li class="pub">
+        <div class="title">Design and Quantitative Evaluation of an Embedded EEG Instrumentation Platform for Real-Time SSVEP Decoding</div>
+        <div class="authors">Manh-Dat Nguyen, Thomas Do, Nguyen Thanh Trung Le, <b>Xuan-The Tran</b>, Fred Chang, Chin-Teng Lin</div>
+        <div class="venue">IEEE Transactions on Instrumentation and Measurement, 2026</div>
+        <div class="links"><a href="https://doi.org/10.1109/TIM.2026.3712961">DOI</a><a href="https://arxiv.org/abs/2601.01772">arXiv</a></div>
+      </li>
+      <li class="pub">
+        <div class="title">Edge AI-Brain–Computer Interfaces System: A Survey</div>
+        <div class="authors">Manh-Dat Nguyen, Thomas Do, <b>Xuan-The Tran</b>, Quoc-Toan Nguyen, Chin-Teng Lin</div>
+        <div class="venue">IEEE Transactions on Neural Systems and Rehabilitation Engineering, 2025</div>
+        <div class="links"><a href="https://doi.org/10.1109/TNSRE.2025.3618688">DOI</a></div>
+      </li>
+      <li class="pub">
+        <div class="title">Improving CCA Algorithms on SSVEP Classification with Reinforcement Learning Based Temporal Filtering</div>
+        <div class="authors">Liang Ou, Thomas Do, <b>Xuan-The Tran</b>, Daniel Leong, Yu-Cheng Chang, Yu-Kai Wang, Chin-Teng Lin</div>
+        <div class="venue">AI 2023: Advances in Artificial Intelligence (AJCAI), LNCS</div>
+        <div class="links"><a href="https://doi.org/10.1007/978-981-99-8391-9_30">DOI</a></div>
+      </li>
+    </ul>
+  </section>
+</div>
+
+<footer>
+  <div class="container">© 2026 Xuan-The Tran · <a href="../../">Home</a> · Layout after the
+    <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> template</div>
+</footer>
+</body>
+</html>

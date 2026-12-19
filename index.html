@@ -72,6 +72,12 @@
     <div class="section-title"><h2>Research</h2><div class="rule"></div></div>
     <div class="themes">
       <div class="theme">
+        <i class="fa-solid fa-brain"></i>
+        <h3>Neural engineering &amp; human-AI</h3>
+        <p>EEG decoding, brain-computer interfaces on edge hardware, dementia detection, and prediction of
+           human decisions and metacognition in human-AI teams.</p>
+      </div>
+      <div class="theme">
         <i class="fa-solid fa-water"></i>
         <h3>Marine robotics &amp; propulsion</h3>
         <p>Small underwater vehicles for ship-hull and port-channel inspection: thruster layout, station keeping
@@ -88,12 +94,6 @@
         <h3>Medical micro-robotics</h3>
         <p>Swimming endoscopic capsules designed with the tools of naval architecture: buoyancy, stability,
            ducted micro-propellers and magnetic actuation.</p>
-      </div>
-      <div class="theme">
-        <i class="fa-solid fa-brain"></i>
-        <h3>Neural engineering &amp; human-AI</h3>
-        <p>EEG decoding, brain-computer interfaces on edge hardware, dementia detection, and prediction of
-           human decisions and metacognition in human-AI teams.</p>
       </div>
     </div>
     <div class="pipeline" aria-label="Workflow">
@@ -112,7 +112,8 @@
   <div class="container narrow">
     <div class="section-title"><h2>News</h2><div class="rule"></div></div>
     <ul class="news">
-      <li><span class="date">Dec 2026</span><span>Project pages are online for <a href="projects/tnm-1/">TNM-1</a>,
+      <li><span class="date">Dec 2026</span><span>Project pages are online for the UTS brain-computer interface work
+        (<a href="projects/bri/">brain-robot interface</a>, <a href="projects/bbs/">brain-to-brain synchrony</a>) and for <a href="projects/tnm-1/">TNM-1</a>,
         <a href="projects/pillbot/">PillBot VMU-PB1</a>, the <a href="projects/alley-cart/">alley collection cart</a>
         and the <a href="projects/cabin-ventilation/">parked-car ventilation study</a>, with simulation videos.</span></li>
       <li><span class="date">Nov 2026</span><span><i>Metacognition Prediction in Human-AI Collaboration</i> was accepted in
@@ -133,9 +134,29 @@
 <section class="soft" id="projects">
   <div class="container">
     <div class="section-title"><h2>Projects</h2><div class="rule"></div></div>
-    <p class="muted">Current projects at Vietnam Maritime University. Each page has the design, the simulation videos
-      (CAD built in SolidCraft, dynamics replayed in MuJoCo or PyVista) and the current status.</p>
+    <p class="muted">Brain-computer interface projects from the University of Technology Sydney, and current engineering
+      projects at Vietnam Maritime University. Each page has the system, the videos and the related papers or current status.</p>
     <div class="cards">
+      <a class="card" href="projects/bri/">
+        <div class="media"><video autoplay muted loop playsinline preload="metadata" poster="static/videos/bri/poster.jpg">
+          <source src="static/videos/bri/teaser.mp4" type="video/mp4"></video></div>
+        <div class="body">
+          <h3>Augmented brain-robot interface (BRI)</h3>
+          <p>Real-time EEG decoding to steer ground robots and drones by looking at flickering targets anchored in augmented
+             reality on a HoloLens&nbsp;2 or shown on a phone.</p>
+          <div class="tags"><span class="tag">BCI</span><span class="tag">SSVEP · AR</span><span class="tag">Robot control</span><span class="tag status">UTS</span></div>
+        </div>
+      </a>
+      <a class="card" href="projects/bbs/">
+        <div class="media"><video autoplay muted loop playsinline preload="metadata" poster="static/videos/bbs/poster.jpg">
+          <source src="static/videos/bbs/teaser.mp4" type="video/mp4"></video></div>
+        <div class="body">
+          <h3>Brain-to-brain synchrony in teams (BBS)</h3>
+          <p>EEG hyperscanning of pairs who search for camouflaged objects and share eye gaze: decision dynamics,
+             inter-brain synchrony and prediction of team cooperation.</p>
+          <div class="tags"><span class="tag">Hyperscanning</span><span class="tag">Eye gaze</span><span class="tag">Human-AI teaming</span><span class="tag status">UTS</span></div>
+        </div>
+      </a>
       <a class="card" href="projects/tnm-1/">
         <div class="media"><video autoplay muted loop playsinline preload="metadata" poster="static/videos/tnm-1/poster.jpg">
           <source src="static/videos/tnm-1/teaser.mp4" type="video/mp4"></video></div>
