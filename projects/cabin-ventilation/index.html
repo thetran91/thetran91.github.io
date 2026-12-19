@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cooling Parked Cars Through Body Cavities with Solar Push-Pull Fans</title>
+  <meta name="description" content="When does venting a parked car through its body cavities pay off? Thermal network model, OpenFOAM CFD and an AI surrogate for six vehicle classes.">
+  <meta property="og:image" content="https://thetran91.github.io/static/images/cabin-ventilation/cfd_streamlines.jpg">
+  <link rel="icon" href="../../static/images/profile.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Castoro&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../../static/css/site.css">
+</head>
+<body class="proj">
+
+<div class="container narrow">
+  <div class="proj-hero">
+    <h1>Cooling Parked Cars Through Body Cavities with Solar Push-Pull Fans</h1>
+    <div class="sub">A VMU undergraduate research project, 2026–2027</div>
+    <div class="authors"><a href="../../">Xuan-The Tran</a> (supervisor) and a team of VMU automotive-engineering students</div>
+    <div class="affil">School of Mechanical Engineering, Vietnam Maritime University</div>
+    <div class="btns">
+      <a class="btn" href="#cfd"><i class="fa-solid fa-wind"></i> CFD</a>
+      <span class="btn off" title="In preparation"><i class="fa-solid fa-file-pdf"></i> Paper (in preparation)</span>
+      <a class="btn" href="../../#projects"><i class="fa-solid fa-house"></i> All projects</a>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="teaser">
+    <img src="../../static/images/cabin-ventilation/cfd_streamlines.jpg" alt="CFD streamlines in the cabin">
+  </div>
+  <p class="caption">OpenFOAM simulation of push-pull ventilation in a parked compact SUV: streamlines from the supply grille at the
+    front footwell (blue) to the roof slot (green), coloured by air temperature.</p>
+</div>
+
+<div class="container narrow">
+  <section>
+    <h2>Overview</h2>
+    <p class="lead">
+      A car parked in the tropical sun heats far above the outside air, which is uncomfortable, ages the interior and makes the
+      air conditioner work hard when the driver returns. Small solar-powered fans can vent the cabin while the car is parked,
+      but a fan in the roof alone has limited effect. This project studies a push-pull layout that uses the car's own body
+      cavities as ducts: a supply fan near the A-pillar and door sill pushes outside air in low, and an extraction fan in a
+      plenum under the rear roof skin pulls hot air out at the top. Flexible PV panels on the roof drive the fans directly,
+      without a battery.
+    </p>
+    <p class="lead">
+      Using body cavities as air paths has been patented before (US 7,267,386 B2), without published performance data. The
+      question here is quantitative: <b>when does cavity routing pay off</b> compared with a simple roof fan of the same power,
+      and how does the answer change with vehicle size?
+    </p>
+  </section>
+
+  <section>
+    <h2>Method</h2>
+    <div class="fig-grid">
+      <figure class="fig"><img src="../../static/images/cabin-ventilation/exterior.jpg" alt="Vehicle exterior with roof PV" loading="lazy">
+        <figcaption>Representative compact SUV with flexible PV on the roof and perforated vent clusters.</figcaption></figure>
+      <figure class="fig"><img src="../../static/images/cabin-ventilation/xray.jpg" alt="Air paths through the body cavities" loading="lazy">
+        <figcaption>Air paths: sill channels (blue), supply fans (purple), roof plenum and extraction (red).</figcaption></figure>
+    </div>
+    <ul class="clean">
+      <li><b>Geometry.</b> Six representative vehicle classes, from a 4-seat mini car to a 7-seat SUV, built as parametric CAD from
+          published dimensions; no brand styling is reproduced.</li>
+      <li><b>Thermal network model.</b> A lumped RC model of the cabin, glazing and body, driven by hourly weather and solar
+          data, with fan curves and PV output, for all six classes.</li>
+      <li><b>CFD.</b> 3D OpenFOAM runs for three classes and four cases: sealed, natural convection, fans, and windows slightly open.</li>
+      <li><b>AI surrogate.</b> A Gaussian-process surrogate trained on 600 RC-model samples (R² = 0.99) maps break-even regions and
+          Pareto fronts across fan, vent and vehicle parameters.</li>
+    </ul>
+  </section>
+
+  <section id="cfd">
+    <h2>Preliminary results</h2>
+    <div class="fig-grid">
+      <figure class="fig"><img src="../../static/images/cabin-ventilation/cfd_midplane_closed.jpg" alt="Sealed cabin temperature" loading="lazy">
+        <figcaption>Sealed cabin, mid-plane temperature.</figcaption></figure>
+      <figure class="fig"><img src="../../static/images/cabin-ventilation/cfd_midplane.jpg" alt="Ventilated cabin temperature" loading="lazy">
+        <figcaption>Push-pull fans with a front roof slot: cool supply air enters at the footwell (arrows show velocity).</figcaption></figure>
+    </div>
+    <ul class="clean">
+      <li>In the RC model a sealed cabin in a Hai Phong summer reaches 29–31 K above ambient; push-pull ventilation brings this
+          to about 10 K.</li>
+      <li>A plain roof fan with the same fan and PV gives almost the same result. Cavity routing wins only when the vent area in
+          the body skin, not the fan, limits the flow, and even then by a small margin. The answer to "when does it pay off" is
+          therefore narrow, and that is the finding the project will test.</li>
+      <li>The roof-slot position mostly redistributes heat between the front and rear seats rather than lowering the mean.</li>
+    </ul>
+    <div class="note"><b>Status.</b> Results are preliminary: the CFD runs are steady-state and the RC model is not yet calibrated.
+      Next: transient buoyant CFD, a refined cabin CAD from the student team, and a low-cost field measurement on a real parked car
+      to validate the models.</div>
+  </section>
+
+  <section>
+    <h2>Cite this project</h2>
+    <pre class="bibtex">@misc{tran2026cabinvent,
+  author       = {Tran, Xuan-The},
+  title        = {Cooling Parked Cars Through Body Cavities with Solar Push-Pull Fans},
+  year         = {2026},
+  howpublished = {\url{https://thetran91.github.io/projects/cabin-ventilation/}}
+}</pre>
+  </section>
+</div>
+
+<footer>
+  <div class="container">© 2026 Xuan-The Tran · <a href="../../">Home</a> · Layout after the
+    <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> template</div>
+</footer>
+</body>
+</html>

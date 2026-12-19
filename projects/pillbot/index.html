@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PillBot VMU-PB1: A Swimming Endoscopic Capsule</title>
+  <meta name="description" content="PillBot VMU-PB1, a swallowable capsule that swims through the stomach with ducted micro-propellers. Naval-architecture design and simulation.">
+  <meta property="og:image" content="https://thetran91.github.io/static/images/pillbot/interior.jpg">
+  <link rel="icon" href="../../static/images/profile.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Castoro&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../../static/css/site.css">
+</head>
+<body class="proj">
+
+<div class="container narrow">
+  <div class="proj-hero">
+    <h1>PillBot VMU-PB1: A Swimming Endoscopic Capsule</h1>
+    <div class="sub">Designing a swallowable robot with the tools of naval architecture</div>
+    <div class="authors"><a href="../../">Xuan-The Tran</a></div>
+    <div class="affil">School of Mechanical Engineering, Vietnam Maritime University</div>
+    <div class="btns">
+      <a class="btn" href="#video"><i class="fa-brands fa-youtube"></i> Videos</a>
+      <span class="btn off" title="In preparation"><i class="fa-solid fa-file-pdf"></i> Paper (in preparation)</span>
+      <span class="btn off" title="Will be released with the paper"><i class="fa-brands fa-github"></i> Code (coming soon)</span>
+      <a class="btn" href="../../#projects"><i class="fa-solid fa-house"></i> All projects</a>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="teaser" id="video">
+    <video controls muted autoplay loop playsinline preload="metadata" poster="../../static/videos/pillbot/poster.jpg">
+      <source src="../../static/videos/pillbot/stomach_survey.mp4" type="video/mp4">
+    </video>
+  </div>
+  <p class="caption">Stomach survey (S2). Left: the capsule (blue) swims through a water-filled stomach model; the black trace is its
+    path and the red spheres are synthetic polyps. Right: the synthetic view from the front camera. The counter shows the share of
+    the mucosa that has been seen.</p>
+</div>
+
+<div class="container narrow">
+  <section>
+    <h2>Overview</h2>
+    <p class="lead">
+      Capsule endoscopy is passive: the capsule goes wherever gravity and peristalsis take it, so parts of the stomach wall are
+      never seen. VMU-PB1 is a capsule that steers itself. It is neutrally buoyant in a drinkable solution that fills the
+      stomach, swims with four ducted micro-propellers, records with a front and a rear camera, and flags suspected polyps.
+    </p>
+    <p class="lead">
+      At 13 mm diameter the capsule is a very small ship, and we design it as one: hydrostatics and stability, propeller and
+      duct sizing, manoeuvring derivatives and course stability. The CAD is built in SolidCraft, the dynamics run in a
+      Fossen-type marine-craft model in Python, and the scenes are rendered with PyVista.
+    </p>
+    <div class="facts">
+      <div class="fact"><b>Ø13 × 31.5 mm</b><span>capsule envelope</span></div>
+      <div class="fact"><b>3.32 g</b><span>neutrally buoyant at 1006 kg/m³</span></div>
+      <div class="fact"><b>4 × Ø3.8 mm</b><span>ducted propellers, counter-rotating pairs</span></div>
+      <div class="fact"><b>2 cameras</b><span>front and rear, white / 415 nm LEDs</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Design</h2>
+    <div class="fig-grid">
+      <figure class="fig"><img src="../../static/images/pillbot/exterior.jpg" alt="PillBot exterior" loading="lazy">
+        <figcaption>Exterior: transparent dome with the front camera.</figcaption></figure>
+      <figure class="fig"><img src="../../static/images/pillbot/interior.jpg" alt="PillBot interior" loading="lazy">
+        <figcaption>Internal layout: camera board, electronics, battery and magnet.</figcaption></figure>
+      <figure class="fig"><img src="../../static/images/pillbot/tail.jpg" alt="PillBot tail with four ducted propellers" loading="lazy">
+        <figcaption>Conical tail with four ducted propellers.</figcaption></figure>
+      <figure class="fig"><img src="../../static/images/pillbot/section.jpg" alt="PillBot longitudinal section" loading="lazy">
+        <figcaption>Longitudinal section through the capsule.</figcaption></figure>
+    </div>
+    <ul class="clean">
+      <li><b>Hydrostatics.</b> The centre of gravity sits below the centre of buoyancy on the same cross-section, so the capsule
+          floats level and rights itself in roll; nose and keel ballast are solved directly in the CAD model.</li>
+      <li><b>Propulsion.</b> Four propellers with axes parallel to the capsule axis, recessed into ducts in the conical tail and
+          run in counter-rotating pairs, give surge, yaw and pitch control without net roll torque.</li>
+      <li><b>Magnet.</b> An internal NdFeB magnet is used for localisation, for anchoring, and to drag the capsule with an
+          external magnet where propellers cannot work.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Simulation findings</h2>
+    <table class="results">
+      <tr><th>Scenario</th><th>Finding</th></tr>
+      <tr><td>Stomach survey (S2)</td>
+          <td>With neutral buoyancy the capsule saw the whole mucosal surface in the model and found all 4 synthetic polyps.
+              A density mismatch of only 1 kg/m³ cut the visible area to 57 %, so a vertical thruster or variable buoyancy is needed.</td></tr>
+      <tr><td>Small intestine (S3)</td>
+          <td>Propellers are useless in the collapsed lumen. Peristalsis alone gave no net progress (−0.5 mm/s);
+              dragging with an external magnet gave 4.9 mm/s.</td></tr>
+      <tr><td>Colon (S4)</td>
+          <td>282 mm travelled in 23 s; the front camera found all 4 synthetic polyps placed behind and between haustral folds.</td></tr>
+      <tr><td>Course stability</td>
+          <td>The Munk moment makes fixed-gain heading control unstable above about 55 mm/s, so gains must be scheduled with speed.</td></tr>
+    </table>
+    <figure class="fig">
+      <video controls muted loop playsinline preload="metadata" poster="../../static/videos/pillbot/colon_poster.jpg">
+        <source src="../../static/videos/pillbot/colon.mp4" type="video/mp4">
+      </video>
+      <figcaption>Colon run (S4): the capsule passes haustral folds; the right panel is the synthetic front-camera view.</figcaption>
+    </figure>
+    <div class="note"><b>Status.</b> Design and simulation stage. Hydrodynamic coefficients, propeller thrust at very low Reynolds
+      numbers and motor constants are still estimates. Next: CFD, bollard-pull tests, a tethered Ø15 mm prototype, and bench
+      tests in phantoms and ex vivo porcine tissue. This is a research prototype, not a medical device.</div>
+  </section>
+
+  <section>
+    <h2>Cite this project</h2>
+    <pre class="bibtex">@misc{tran2026pillbot,
+  author       = {Tran, Xuan-The},
+  title        = {{PillBot VMU-PB1}: A Swimming Endoscopic Capsule},
+  year         = {2026},
+  howpublished = {\url{https://thetran91.github.io/projects/pillbot/}}
+}</pre>
+  </section>
+</div>
+
+<footer>
+  <div class="container">© 2026 Xuan-The Tran · <a href="../../">Home</a> · Layout after the
+    <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> template</div>
+</footer>
+</body>
+</html>

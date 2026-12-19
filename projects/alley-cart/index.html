@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>An Autonomous Electric Collection Cart for Narrow Alleys</title>
+  <meta name="description" content="An electric waste-collection cart that follows the worker through 1.5 m alleys, picks up colour-coded bags with a SCARA arm and sorts them.">
+  <meta property="og:image" content="https://thetran91.github.io/static/images/alley-cart/overview.jpg">
+  <link rel="icon" href="../../static/images/profile.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Castoro&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../../static/css/site.css">
+</head>
+<body class="proj">
+
+<div class="container narrow">
+  <div class="proj-hero">
+    <h1>An Autonomous Electric Collection Cart for Narrow Alleys</h1>
+    <div class="sub">Following the worker, picking up colour-coded bags and sorting them on board</div>
+    <div class="authors"><a href="../../">Xuan-The Tran</a></div>
+    <div class="affil">School of Mechanical Engineering, Vietnam Maritime University</div>
+    <div class="btns">
+      <a class="btn" href="#video"><i class="fa-brands fa-youtube"></i> Video</a>
+      <span class="btn off" title="In preparation"><i class="fa-solid fa-file-pdf"></i> Paper (in preparation)</span>
+      <span class="btn off" title="Will be released with the paper"><i class="fa-brands fa-github"></i> Code (coming soon)</span>
+      <a class="btn" href="../../#projects"><i class="fa-solid fa-house"></i> All projects</a>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="teaser" id="video">
+    <video controls muted autoplay loop playsinline preload="metadata" poster="../../static/videos/alley-cart/poster.jpg">
+      <source src="../../static/videos/alley-cart/alley_cart.mp4" type="video/mp4">
+    </video>
+  </div>
+  <p class="caption">One collection round in a 1.5 m alley: the cart follows the worker, detects bags by the wall, picks each one at
+    the neck with a SCARA arm and drops it into the bin for its colour, raises its extension walls when full, and finishes in
+    power-assist and manual modes. Kinematic simulation in MuJoCo.</p>
+</div>
+
+<div class="container narrow">
+  <section>
+    <h2>Overview</h2>
+    <p class="lead">
+      Many households in Vietnamese cities live on alleys narrower than 1.5 m. Waste is collected at night with hand-pushed
+      carts that are often overloaded, and the small electric tractors that pull them cannot turn around in the alley. Most
+      households leave their bags at the door rather than hand them over. If the bags are colour-coded at home
+      (red for inorganic, green for organic, yellow for mixed waste), the collection itself can sort them.
+    </p>
+    <p class="lead">
+      This cart is designed for that job. It keeps the size of a hand cart, follows the worker on its own, picks up bags with
+      an arm, and drops each bag into the right bin. When the battery runs out it can still be pushed like an ordinary cart.
+    </p>
+    <div class="facts">
+      <div class="fact"><b>1.5 m</b><span>target alley width</span></div>
+      <div class="fact"><b>6 wheels, 48 V</b><span>mid-wheel drive, turns on the spot</span></div>
+      <div class="fact"><b>3 bins</b><span>inorganic · organic · mixed</span></div>
+      <div class="fact"><b>+57 %</b><span>volume with extension walls up</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Design</h2>
+    <figure class="fig">
+      <img src="../../static/images/alley-cart/overview.jpg" alt="Collection cart in an alley" loading="lazy">
+      <figcaption>The cart picking a green bag. The SCARA arm rides on a lifting column between the bins.</figcaption>
+    </figure>
+    <div class="fig-grid">
+      <figure class="fig"><img src="../../static/images/alley-cart/arm_closeup.jpg" alt="Gripper at the bag neck" loading="lazy">
+        <figcaption>The gripper closes on the bag neck just below the knot.</figcaption></figure>
+      <figure class="fig"><img src="../../static/images/alley-cart/walls_up.jpg" alt="Extension walls raised" loading="lazy">
+        <figcaption>Extension walls flipped up when the bins are full.</figcaption></figure>
+      <figure class="fig"><img src="../../static/images/alley-cart/xray.jpg" alt="Transparent view of the cart" loading="lazy">
+        <figcaption>Transparent view of the bins, chassis and arm.</figcaption></figure>
+      <figure class="fig"><img src="../../static/images/alley-cart/alley_section.jpg" alt="Cart in a 1.5 m alley cross-section" loading="lazy">
+        <figcaption>Cross-section of a 1.5 m alley with the arm reaching a bag by the wall.</figcaption></figure>
+    </div>
+    <h3>Operating modes</h3>
+    <table class="results">
+      <tr><th>Mode</th><th>What it does</th></tr>
+      <tr><td>M0 Manual</td><td>Battery empty: relays open the motor phases and the cart is pushed like a normal one.</td></tr>
+      <tr><td>M1 Power assist</td><td>A force sensor in the handle drives the motors; the worker only steers.</td></tr>
+      <tr><td>M2 Follow</td><td>The cart follows the worker's UWB tag at walking pace while cameras scan both sides of the alley.</td></tr>
+      <tr><td>M3 Teach and repeat</td><td>Learns and repeats a route, for closed areas only (campuses, industrial parks).</td></tr>
+    </table>
+    <ul class="clean">
+      <li><b>Picking.</b> A wrist time-of-flight sensor guides Fin Ray fingers to the bag neck; a self-locking lead screw holds the grip
+          without power, and a load cell logs the mass of each bag.</li>
+      <li><b>Energy.</b> The chassis is built like a small electric vehicle so that a second phase can run on second-life EV battery modules.</li>
+      <li><b>Data.</b> Counts and masses per bin, and flagged non-standard bags, are sent to the ward office over 4G.</li>
+    </ul>
+    <div class="note"><b>Status.</b> Concept design, motor and battery sizing, and kinematic simulation. The MuJoCo scene checks
+      reach and sequencing only; contact forces are not simulated. The idea grew out of student work for the VMU–PEGATRON 2026
+      competition.</div>
+  </section>
+
+  <section>
+    <h2>Cite this project</h2>
+    <pre class="bibtex">@misc{tran2026alleycart,
+  author       = {Tran, Xuan-The},
+  title        = {An Autonomous Electric Collection Cart for Narrow Alleys},
+  year         = {2026},
+  howpublished = {\url{https://thetran91.github.io/projects/alley-cart/}}
+}</pre>
+  </section>
+</div>
+
+<footer>
+  <div class="container">© 2026 Xuan-The Tran · <a href="../../">Home</a> · Layout after the
+    <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> template</div>
+</footer>
+</body>
+</html>
