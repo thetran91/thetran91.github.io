@@ -13,12 +13,28 @@
   <link rel="stylesheet" href="../static/css/site.css">
 </head>
 <body class="proj">
+<nav class="nav">
+  <div class="container">
+    <a class="brand" href="../">Xuan-The Tran</a>
+    <button class="toggle" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')"><i class="fa-solid fa-bars"></i></button>
+    <ul id="menu" onclick="this.classList.remove('open')">
+      <li><a href="../#about">About</a></li>
+      <li><a href="../#research">Research</a></li>
+      <li><a href="../#projects">Projects</a></li>
+      <li><a href="../#publications">Publications</a></li>
+      <li><a href="../students/">Students</a></li>
+      <li><a href="../join/"><b>Join us</b></a></li>
+      <li><a href="../#contact">Contact</a></li>
+      <li><a class="lang" href="../vi/join/" title="Tiếng Việt"><i class="fa-solid fa-language"></i> VI</a></li>
+    </ul>
+  </div>
+</nav>
 
 <div class="container narrow">
   <div class="proj-hero">
     <h1>Join the Group</h1>
     <div class="sub">Recruiting undergraduate research students, research assistants, Master's and PhD students</div>
-    <div class="authors">Group lead: <a href="../">Xuan-The Tran</a></div>
+    <div class="authors"><a href="../">Xuan-The Tran</a></div>
     <div class="affil">School of Mechanical Engineering, Vietnam Maritime University</div>
     <div class="btns">
       <a class="btn" href="#positions"><i class="fa-solid fa-user-plus"></i> Positions</a>
@@ -112,6 +128,14 @@
       <tr><td><b>Embedded systems &amp; automation</b></td>
           <td>Sensors, microcontrollers and on-device AI, as in the <a href="../students/">PEGATRON teams' sorting conveyors</a>.</td></tr>
     </table>
+    <h3>New projects (design, calculation and simulation stage)</h3>
+    <ul class="clean">
+      <li><b>VMU-CD1 electric boat:</b> a one-seat waterjet boat with a 3D-printed hull in 10 segments, powered by second-life EV battery modules.</li>
+      <li><b>VMU-GC1 energy cabinet:</b> a grid-tied storage cabinet with second-life EV batteries, solar PV and GPU servers as a flexible load, with AI-based energy management.</li>
+      <li><b>VMU-BC1 battery diagnosis and recovery bench:</b> machine-learning diagnosis of the degradation modes of each second-life cell, followed by grading, balancing and regrouping into modules.</li>
+      <li><b>BT-CG1 teleoperation bench:</b> remote control of robot arms to record how automotive electrical connectors are plugged in, as data for robot learning.</li>
+      <li><b>Remaining-life prediction for EV batteries:</b> a VMU-funded project that predicts battery life under different usage scenarios with machine learning, correcting the gap between lab tests and real loads.</li>
+    </ul>
   </section>
 
   <section id="majors">
@@ -122,8 +146,8 @@
       <tr><th>Programme</th><th>Can contribute to</th></tr>
       <tr><td>Automotive engineering</td><td>Electric vehicles, batteries and drivetrains, the autonomous cart, vehicle thermal comfort.</td></tr>
       <tr><td>Mechatronics</td><td>Integrating sensors, actuators and microcontrollers; robots and automated systems.</td></tr>
-      <tr><td>Electrical engineering &amp; automation</td><td>Motor control, battery management, power electronics, control algorithms.</td></tr>
-      <tr><td>Mechanical engineering</td><td>CAD design, structural calculations, prototyping, 3D printing.</td></tr>
+      <tr><td>Electrical engineering &amp; automation</td><td>Motor control, battery management, power electronics, energy-storage cabinets, control algorithms.</td></tr>
+      <tr><td>Mechanical engineering</td><td>CAD design, structural calculations, prototyping, 3D printing (for example the electric-boat hull).</td></tr>
       <tr><td>Smart mechanical engineering &amp; robotics</td><td>Mobile robots, manipulators, underwater robots, medical micro-robots.</td></tr>
       <tr><td>Information technology</td><td>Machine learning, computer vision, EEG signal processing, simulation software, on-device AI.</td></tr>
       <tr><td>Waterway &amp; coastal engineering</td><td>Port-channel survey and inspection of marine structures with the mini underwater vehicle, hydrodynamics.</td></tr>
@@ -145,13 +169,14 @@
 
   <section id="apply">
     <h2>How to apply</h2>
-    <p>Email <a href="mailto:eg.tranxuanthe@gmail.com?subject=%5BApplication%5D%20Name%20-%20Programme%20-%20Position">eg.tranxuanthe@gmail.com</a>
+    <p>Email <a href="mailto:eg.tranxuanthe@gmail.com?subject=%5BApplication%5D%20Name%20-%20Programme%20-%20Position">eg.tranxuanthe@gmail.com</a> or <a href="mailto:thetx.vck@vimaru.edu.vn?subject=%5BApplication%5D%20Name%20-%20Programme%20-%20Position">thetx.vck@vimaru.edu.vn</a>
        with the subject <b>[Application] Name – Programme, year – Position</b>, and include:</p>
     <ul class="clean">
       <li>a short CV (1–2 pages) and your transcript;</li>
       <li>a short paragraph on which direction or project above interests you, and why;</li>
       <li>links to anything you have built, if available: code, CAD models, videos, capstone projects, competition awards.</li>
     </ul>
+    <p>For quick questions, call or message on Zalo: <a href="tel:+84828378688">0828 378 688</a> (<a href="https://zalo.me/0828378688">Zalo 0828 378 688</a>).</p>
     <div class="note"><b>Applications are open year-round.</b> Suitable applicants will be invited to a meeting at the School of
       Mechanical Engineering, Vietnam Maritime University, 484 Lach Tray, Hai Phong.</div>
   </section>

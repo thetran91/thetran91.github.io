@@ -13,13 +13,29 @@
   <link rel="stylesheet" href="../../static/css/site.css">
 </head>
 <body class="proj">
+<nav class="nav">
+  <div class="container">
+    <a class="brand" href="../../vi/">Trần Xuân Thế</a>
+    <button class="toggle" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')"><i class="fa-solid fa-bars"></i></button>
+    <ul id="menu" onclick="this.classList.remove('open')">
+      <li><a href="../../vi/#about">Giới thiệu</a></li>
+      <li><a href="../../vi/#research">Nghiên cứu</a></li>
+      <li><a href="../../vi/#projects">Dự án</a></li>
+      <li><a href="../../vi/#publications">Công bố</a></li>
+      <li><a href="../../vi/students/">Sinh viên</a></li>
+      <li><a href="../../vi/join/"><b>Tuyển SV</b></a></li>
+      <li><a href="../../vi/#contact">Liên hệ</a></li>
+      <li><a class="lang" href="../../join/" title="English version"><i class="fa-solid fa-language"></i> EN</a></li>
+    </ul>
+  </div>
+</nav>
 
 <div class="container narrow">
   <div class="proj-hero">
     <h1>Tham gia nhóm nghiên cứu</h1>
     <div class="sub">Tuyển sinh viên nghiên cứu, trợ lý nghiên cứu, học viên Thạc sĩ và nghiên cứu sinh</div>
-    <div class="authors">Trưởng nhóm: <a href="../">TS. Trần Xuân Thế</a></div>
-    <div class="affil">Bộ môn Kỹ thuật Ô tô, Viện Cơ khí, Trường Đại học Hàng hải Việt Nam</div>
+    <div class="authors"><a href="../">TS. Trần Xuân Thế</a></div>
+    <div class="affil">Viện Cơ khí, Trường Đại học Hàng hải Việt Nam</div>
     <div class="btns">
       <a class="btn" href="#vi-tri"><i class="fa-solid fa-user-plus"></i> Vị trí tuyển</a>
       <a class="btn" href="#nganh"><i class="fa-solid fa-graduation-cap"></i> Ngành phù hợp</a>
@@ -110,6 +126,14 @@
       <tr><td><b>Hệ thống nhúng &amp; tự động hóa</b></td>
           <td>Cảm biến, vi điều khiển và AI chạy trên thiết bị, như <a href="../students/">băng tải phân loại của hai đội PEGATRON</a>.</td></tr>
     </table>
+    <h3>Các dự án mới (giai đoạn thiết kế, tính toán và mô phỏng)</h3>
+    <ul class="clean">
+      <li><b>Ca nô điện VMU-CD1:</b> ca nô một chỗ chạy động cơ phun nước, vỏ in 3D ghép từ 10 phân đoạn, dùng mô-đun pin xe điện tái sử dụng.</li>
+      <li><b>Tủ năng lượng VMU-GC1:</b> tủ lưu trữ nối lưới dùng pin xe điện tái sử dụng, kết hợp điện mặt trời và máy chủ GPU làm tải linh hoạt, quản lý năng lượng bằng AI.</li>
+      <li><b>Bàn chẩn đoán và phục hồi pin VMU-BC1:</b> chẩn đoán cơ chế suy giảm của từng cell pin tái sử dụng bằng học máy, rồi phân loại, cân bằng và ghép lại mô-đun.</li>
+      <li><b>Bàn thu dữ liệu teleop BT-CG1:</b> điều khiển từ xa tay robot để thu dữ liệu thao tác cắm giắc điện ô tô, phục vụ học máy cho robot.</li>
+      <li><b>Dự báo tuổi thọ còn lại của pin xe điện:</b> đề tài cấp trường dùng học máy dự báo theo kịch bản sử dụng, hiệu chỉnh sai lệch giữa thí nghiệm và tải thực tế.</li>
+    </ul>
   </section>
 
   <section id="nganh">
@@ -119,8 +143,8 @@
       <tr><th>Ngành</th><th>Có thể đóng góp vào</th></tr>
       <tr><td>Kỹ thuật ô tô</td><td>Xe điện, pin và hệ truyền lực, xe gom rác tự hành, tiện nghi nhiệt ô tô.</td></tr>
       <tr><td>Cơ điện tử</td><td>Tích hợp cảm biến, cơ cấu chấp hành và vi điều khiển; robot và hệ thống tự động.</td></tr>
-      <tr><td>Điện tự động</td><td>Điều khiển động cơ, hệ thống quản lý pin, mạch công suất, thuật toán điều khiển.</td></tr>
-      <tr><td>Kỹ thuật cơ khí</td><td>Thiết kế CAD, tính toán kết cấu, chế tạo mẫu, in 3D.</td></tr>
+      <tr><td>Điện tự động</td><td>Điều khiển động cơ, hệ thống quản lý pin, mạch công suất, tủ lưu trữ năng lượng, thuật toán điều khiển.</td></tr>
+      <tr><td>Kỹ thuật cơ khí</td><td>Thiết kế CAD, tính toán kết cấu, chế tạo mẫu, in 3D (ví dụ vỏ ca nô điện).</td></tr>
       <tr><td>Cơ khí thông minh và Robot</td><td>Robot di động, tay máy, robot dưới nước, robot y tế cỡ nhỏ.</td></tr>
       <tr><td>Công nghệ thông tin</td><td>Học máy, thị giác máy tính, xử lý tín hiệu EEG, phần mềm mô phỏng, AI trên thiết bị nhúng.</td></tr>
       <tr><td>Công trình thủy</td><td>Khảo sát luồng cảng và kiểm tra công trình thủy bằng tàu ngầm mini, thủy động lực.</td></tr>
@@ -143,12 +167,14 @@
   <section id="ung-tuyen">
     <h2>Cách ứng tuyển</h2>
     <p>Gửi email tới <a href="mailto:eg.tranxuanthe@gmail.com?subject=%5BUng%20tuyen%5D%20Ho%20ten%20-%20Nganh%20-%20Vi%20tri">eg.tranxuanthe@gmail.com</a>
+       hoặc <a href="mailto:thetx.vck@vimaru.edu.vn?subject=%5BUng%20tuyen%5D%20Ho%20ten%20-%20Nganh%20-%20Vi%20tri">thetx.vck@vimaru.edu.vn</a>
        với tiêu đề <b>[Ứng tuyển] Họ tên – Ngành, khóa – Vị trí</b>, gồm:</p>
     <ul class="clean">
       <li>CV ngắn (1–2 trang) và bảng điểm;</li>
       <li>Một đoạn ngắn: bạn quan tâm hướng hoặc dự án nào ở trên, và vì sao;</li>
       <li>Đường dẫn tới sản phẩm đã làm nếu có: mã nguồn, mô hình CAD, video, đồ án, giải thưởng cuộc thi.</li>
     </ul>
+    <p>Có thể hỏi nhanh qua điện thoại hoặc Zalo: <a href="tel:+84828378688">0828 378 688</a> (<a href="https://zalo.me/0828378688">Zalo 0828 378 688</a>).</p>
     <div class="note"><b>Nhận hồ sơ liên tục.</b> Hồ sơ phù hợp sẽ được mời trao đổi trực tiếp tại Viện Cơ khí, Trường Đại học Hàng hải
       Việt Nam, 484 Lạch Tray, Hải Phòng.</div>
   </section>

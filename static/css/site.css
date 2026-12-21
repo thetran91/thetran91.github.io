@@ -182,3 +182,10 @@ h3.sub-h { text-align: center; font-weight: 600; color: var(--muted, #555); marg
 @media (max-width: 760px) { .nav ul a.lang { border: 0; border-radius: 0; padding: 12px 24px; } }
 .themes.two { grid-template-columns: repeat(2, 1fr); margin-top: 22px; }
 @media (max-width: 640px) { .themes.two { grid-template-columns: 1fr; } }
+/* small screens: keep wide content inside the page */
+@media (max-width: 640px) {
+  .proj-hero h1 { font-size: 1.8rem; }
+  table.results { display: block; overflow-x: auto; }
+  pre.bibtex { max-width: calc(100vw - 48px); }
+  .facts { grid-template-columns: 1fr 1fr; }
+}
