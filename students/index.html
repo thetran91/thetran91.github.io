@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Supervision · Xuan-The Tran</title>
+  <meta name="description" content="Student teams supervised by Xuan-The Tran at Vietnam Maritime University: First and Third Prizes at the VMU–PEGATRON 2026 engineering competition, and undergraduate research projects.">
+  <meta property="og:image" content="https://thetran91.github.io/static/videos/students/n01_poster.jpg">
+  <link rel="icon" href="../static/images/profile.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Castoro&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../static/css/site.css">
+</head>
+<body class="proj">
+
+<div class="container narrow">
+  <div class="proj-hero">
+    <h1>Student Supervision</h1>
+    <div class="sub">Student teams and undergraduate research at Vietnam Maritime University</div>
+    <div class="authors">Supervisor: <a href="../">Xuan-The Tran</a></div>
+    <div class="affil">School of Mechanical Engineering, Vietnam Maritime University</div>
+    <div class="btns">
+      <a class="btn" href="#pegatron"><i class="fa-solid fa-trophy"></i> VMU–PEGATRON 2026</a>
+      <a class="btn" href="#research"><i class="fa-solid fa-flask"></i> Student research</a>
+      <a class="btn" href="../#students"><i class="fa-solid fa-house"></i> Home</a>
+    </div>
+  </div>
+</div>
+
+<div class="container narrow">
+  <section id="pegatron">
+    <h2>First and Third Prizes at the VMU–PEGATRON 2026 competition</h2>
+    <p class="lead">
+      <b>December 2026.</b> Two automotive-engineering student teams that I supervised won prizes at the
+      VMU–PEGATRON 2026 Engineering Innovation Competition. Team <b>KTO65ĐH-N01</b> won the <b>First Prize</b>, and
+      team <b>KTO65ĐH-N02</b> won the <b>Third Prize</b>. Congratulations to all members of both teams for the long
+      weeks of design, wiring, coding and testing.
+    </p>
+    <p class="lead">
+      The task was to build a conveyor that sorts products by height. Each product is a block with a 40 × 40 mm base
+      and a height of 20, 30 or 40 mm (classes S, M and L). A run feeds 18 products in random order onto a 1000 × 100 mm
+      belt within 180 s, slowly for the first 90 s and faster after that. The machine must measure the height with a
+      continuous distance sensor, and a Raspberry Pi Pico 2 must do all the measuring, classifying, tracking and actuation
+      itself. Further rules: a supply of at most 24 V DC, an emergency stop, and a material budget of 3 million VND.
+      The two teams solved the same task in very different ways.
+    </p>
+  </section>
+
+  <section>
+    <h2>Team KTO65ĐH-N01 · First Prize</h2>
+    <h3 class="sub-h">A low-resolution depth camera and two oblique gates</h3>
+  </section>
+</div>
+
+<div class="container">
+  <div class="teaser">
+    <video poster="../static/videos/students/n01_poster.jpg" autoplay muted loop playsinline controls preload="metadata">
+      <source src="../static/videos/students/pegatron_n01.mp4" type="video/mp4">
+    </video>
+  </div>
+  <p class="caption">Team KTO65ĐH-N01's sorter at work: the ToF sensor above the belt measures each block, and servo-driven
+    gates send L and M blocks into the side bins, while S blocks ride on to the end bin. Clip from the team's video.</p>
+</div>
+
+<div class="container narrow">
+  <section>
+    <ul class="clean">
+      <li><b>One sensor, three jobs.</b> A multi-zone time-of-flight sensor (VL53L5CX) above the belt returns an 8 × 8
+          depth image at 15 Hz. The same image detects a block entering the measuring zone, gives its height
+          (h = H − d), and tracks its position and speed, so no separate trigger sensor is needed in that zone.</li>
+      <li><b>Classical computer vision on a microcontroller.</b> The Pico 2 subtracts the belt background, thresholds,
+          cleans the mask with morphology, labels connected regions and takes a robust median over the zones that lie
+          fully on the block top across many frames. Zones on the block edge, which mix block and belt, are discarded.
+          The design target is a height standard deviation of at most 1 mm, which leaves a margin of at least 4σ to the
+          class thresholds.</li>
+      <li><b>Two cores, two time scales.</b> Core 0 runs the 15 Hz vision loop and core 1 runs a 1 kHz control loop
+          (tracking, servo PWM, buttons). The cores exchange product records through the RP2350 hardware FIFO.</li>
+      <li><b>A mechanism that tolerates timing error.</b> Two oblique gate flaps only need to close <i>before</i> a block
+          arrives, rather than strike at an exact instant as a pusher would.</li>
+      <li><b>Self-calibration.</b> Before each run a routine of about 2 minutes records the belt background, measures three
+          reference blocks, recomputes the thresholds and tests the gates.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Team KTO65ĐH-N02 · Third Prize</h2>
+    <h3 class="sub-h">Two fused distance sensors, a tiny neural network and a rotating chute</h3>
+  </section>
+</div>
+
+<div class="container">
+  <div class="teaser">
+    <video poster="../static/videos/students/n02_poster.jpg" autoplay muted loop playsinline controls preload="metadata">
+      <source src="../static/videos/students/pegatron_n02.mp4" type="video/mp4">
+    </video>
+  </div>
+  <p class="caption">Team KTO65ĐH-N02's sorter at work: the sensor pair on the pink gantry profiles each block, and a
+    servo-driven chute at the end of the belt turns to one of three fan-shaped trays. Clip from the team's video.</p>
+</div>
+
+<div class="container narrow">
+  <section>
+    <ul class="clean">
+      <li><b>Sensor fusion.</b> Two distance sensors with different physics sit at the same point above the belt: a
+          time-of-flight sensor (VL53L4CD) and an infrared triangulation sensor (Sharp GP2Y0A41SK0F). They err in
+          different ways at block edges and on different colours and surfaces, so each can correct the other.</li>
+      <li><b>Sampling by distance, not by time.</b> An encoder on the belt, decoded by the Pico's PIO hardware, re-samples both
+          signals at 64 evenly spaced points over 100 mm of belt travel. The height profile therefore does not depend on
+          belt speed, and products are tracked to the chute by encoder position.</li>
+      <li><b>Machine learning that regresses height.</b> A small multilayer perceptron running on the Pico 2 estimates the
+          height in millimetres from the two profiles, including the edge regions that a median method must discard. The
+          class still comes from comparing that height with the thresholds, as the rules require, and the target is a mean
+          absolute error of at most 0.5 mm. A classical median estimator runs in parallel as a cross-check and fallback.</li>
+      <li><b>One actuator for three classes.</b> A servo turns a walled chute at the end of the belt toward the S, M or L tray.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Why this matters for teaching</h2>
+    <p>
+      Both machines stay within a 3-million-VND budget and run every algorithm on a microcontroller. Along the way the
+      students met the problems of real automation: mixed pixels at product edges, sensors that change with surface colour,
+      two processor cores sharing data, and actuators that must act on time while several products are on the belt.
+    </p>
+  </section>
+
+  <section id="research">
+    <h2>Undergraduate research</h2>
+    <ul class="clean">
+      <li><b>Cooling parked cars through body cavities with solar push-pull fans</b> (2026–2027): a VMU undergraduate
+          research project on thermal modelling, CFD and AI surrogates for six vehicle classes.
+          <a href="../projects/cabin-ventilation/">Project page</a>.</li>
+    </ul>
+    <div class="note"><b>Interested?</b> I welcome VMU students who want to build and simulate real machines: underwater
+      vehicles, electric vehicles, medical micro-robots, or AI for engineering data. Write to me at
+      <a href="mailto:eg.tranxuanthe@gmail.com">eg.tranxuanthe@gmail.com</a>.</div>
+  </section>
+</div>
+
+<footer>
+  <div class="container">© 2026 Xuan-The Tran · <a href="../">Home</a> · Layout after the
+    <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> template</div>
+</footer>
+</body>
+</html>

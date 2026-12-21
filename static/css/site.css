@@ -175,3 +175,6 @@ table.results th { background: var(--bg-soft); }
 .note { background: #fdf8ee; border-left: 4px solid var(--amber); padding: 12px 16px; border-radius: 6px; font-size: .93rem; }
 pre.bibtex { background: var(--bg-soft); padding: 16px; border-radius: 8px; overflow-x: auto; font-size: .85rem; }
 .back { text-align: center; margin-top: 8px; }
+
+/* student page */
+h3.sub-h { text-align: center; font-weight: 600; color: var(--muted, #555); margin-top: -.4rem; }
