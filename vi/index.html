@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TS. Trần Xuân Thế | Hệ thống người–máy thông minh</title>
+  <meta name="description" content="TS. Trần Xuân Thế, Trường Đại học Hàng hải Việt Nam. Cơ khí động lực kết hợp AI: robot dưới nước, phương tiện thông minh, robot y tế cỡ nhỏ và kỹ thuật thần kinh.">
+  <meta property="og:title" content="TS. Trần Xuân Thế | Hệ thống người–máy thông minh">
+  <meta property="og:description" content="AI cho giao diện não–máy tính, tín hiệu y sinh, phương tiện, tàu thủy và robot. Dự án, video và công bố khoa học.">
+  <meta property="og:image" content="https://thetran91.github.io/static/images/tnm-1/hull_inspection.jpg">
+  <link rel="alternate" hreflang="en" href="https://thetran91.github.io/">
+  <link rel="icon" href="../static/images/profile.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Castoro&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="../static/css/site.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container">
+    <a class="brand" href="#top">Trần Xuân Thế</a>
+    <button class="toggle" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')"><i class="fa-solid fa-bars"></i></button>
+    <ul id="menu" onclick="this.classList.remove('open')">
+      <li><a href="#about">Giới thiệu</a></li>
+      <li><a href="#research">Nghiên cứu</a></li>
+      <li><a href="#projects">Dự án</a></li>
+      <li><a href="#publications">Công bố</a></li>
+      <li><a href="students/">Sinh viên</a></li>
+      <li><a href="#contact">Liên hệ</a></li>
+      <li><a class="lang" href="../" title="English version"><i class="fa-solid fa-language"></i> EN</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ============ HERO / ABOUT ============ -->
+<header class="hero" id="top">
+  <div class="container" id="about">
+    <div class="grid">
+      <img class="avatar" src="../static/images/profile.jpg" alt="Trần Xuân Thế">
+      <div>
+        <h1>TS. Trần Xuân Thế <span class="native">(Xuan-The Tran)</span></h1>
+        <div class="role">Giảng viên, Bộ môn Kỹ thuật Ô tô, Viện Cơ khí<br>Trường Đại học Hàng hải Việt Nam (VMU), Hải Phòng</div>
+        <div class="program"><i class="fa-solid fa-brain"></i>&nbsp; Hệ thống người–máy thông minh: AI cho giao diện não–máy tính, tín hiệu y sinh, phương tiện, tàu thủy và robot</div>
+        <div class="icons">
+          <a href="mailto:eg.tranxuanthe@gmail.com"><i class="fa-solid fa-envelope"></i> Email</a>
+          <a href="https://scholar.google.com/citations?user=DMn5WRcAAAAJ&amp;hl=vi"><i class="ai ai-google-scholar"></i> Google Scholar</a>
+          <a href="https://orcid.org/0000-0002-1870-8045"><i class="ai ai-orcid"></i> ORCID</a>
+          <a href="https://github.com/thetran91"><i class="fa-brands fa-github"></i> GitHub</a>
+        </div>
+        <p>
+          Tôi làm việc ở nơi giao thoa giữa cơ khí động lực và trí tuệ nhân tạo. Các dự án của tôi bắt đầu từ một cỗ máy cụ thể:
+          một phương tiện ngầm kiểm tra vỏ tàu, một viên nang nuốt được tự bơi trong dạ dày, một chiếc xe điện gom rác trong ngõ hẹp.
+          Tôi dựng mỗi thiết kế thành mô hình CAD tham số, tính chọn bằng các tính toán từ nguyên lý cơ bản, mô phỏng động lực học
+          trước khi có phần cứng, và bổ sung các phương pháp học máy ở những chỗ mà mô hình vật lý chưa đủ. Song song với các cỗ máy
+          này, tôi ứng dụng AI cho giao diện não–máy tính và tín hiệu y sinh: giải mã EEG để điều khiển robot, phát hiện sa sút trí tuệ
+          và dự đoán cách con người ra quyết định khi làm việc cùng AI.
+        </p>
+        <p>
+          Luận án tiến sĩ của tôi tại Phòng thí nghiệm Trí tuệ tính toán và Giao diện não–máy tính (CIBCI), Đại học Công nghệ Sydney,
+          tập trung vào EEG, giao diện não–máy tính và cộng tác người–AI. Tôi tiếp tục hướng kỹ thuật thần kinh này, cùng với điều khiển
+          máy xây dựng và dự đoán tuổi thọ pin xe điện.
+        </p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ RESEARCH ============ -->
+<section class="soft" id="research">
+  <div class="container">
+    <div class="section-title"><h2>Hướng nghiên cứu</h2><div class="rule"></div></div>
+    <div class="themes">
+      <div class="theme">
+        <i class="fa-solid fa-brain"></i>
+        <h3>Kỹ thuật thần kinh &amp; cộng tác người–AI</h3>
+        <p>Giải mã EEG, giao diện não–máy tính trên phần cứng biên, phát hiện sa sút trí tuệ, và dự đoán quyết định và siêu nhận
+           thức của con người trong nhóm người–AI.</p>
+      </div>
+      <div class="theme">
+        <i class="fa-solid fa-water"></i>
+        <h3>Robot hàng hải &amp; hệ đẩy</h3>
+        <p>Phương tiện ngầm cỡ nhỏ kiểm tra vỏ tàu và luồng cảng: bố trí chân vịt, giữ vị trí trong dòng chảy, dẫn đường theo vỏ
+           tàu, và mô hình điều động 6 bậc tự do.</p>
+      </div>
+      <div class="theme">
+        <i class="fa-solid fa-car-side"></i>
+        <h3>Phương tiện thông minh &amp; năng lượng</h3>
+        <p>Xe điện chuyên dụng tự hành, tiện nghi nhiệt của xe đang đỗ, dự đoán tuổi thọ pin lithium-ion, và điều khiển bền vững
+           máy đào và cần trục.</p>
+      </div>
+      <div class="theme">
+        <i class="fa-solid fa-capsules"></i>
+        <h3>Robot y tế cỡ nhỏ</h3>
+        <p>Viên nang nội soi tự bơi được thiết kế bằng công cụ của ngành kiến trúc tàu thủy: lực nổi, ổn định, chân vịt siêu nhỏ
+           trong ống và điều khiển bằng từ trường.</p>
+      </div>
+    </div>
+    <div class="pipeline" aria-label="Quy trình">
+      <span><i class="fa-regular fa-lightbulb"></i>&nbsp; Bài toán thực tế</span><i class="fa-solid fa-chevron-right"></i>
+      <span><i class="fa-solid fa-cube"></i>&nbsp; CAD tham số</span><i class="fa-solid fa-chevron-right"></i>
+      <span><i class="fa-solid fa-calculator"></i>&nbsp; Tính toán &amp; mô hình vật lý</span><i class="fa-solid fa-chevron-right"></i>
+      <span><i class="fa-solid fa-film"></i>&nbsp; Mô phỏng &amp; video</span><i class="fa-solid fa-chevron-right"></i>
+      <span><i class="fa-solid fa-robot"></i>&nbsp; AI &amp; điều khiển</span><i class="fa-solid fa-chevron-right"></i>
+      <span><i class="fa-solid fa-flask"></i>&nbsp; Chế tạo &amp; thử nghiệm</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEWS ============ -->
+<section id="news">
+  <div class="container narrow">
+    <div class="section-title"><h2>Tin tức</h2><div class="rule"></div></div>
+    <ul class="news">
+      <li><span class="date">12/2026</span><span>Hai nhóm sinh viên do tôi hướng dẫn đạt <b>giải Nhất</b> và <b>giải Ba</b> Cuộc thi Sáng tạo Kỹ thuật
+        VMU × PEGATRON 2026 với hệ thống băng tải phân loại sản phẩm theo chiều cao. <a href="students/">Xem chi tiết</a>.</span></li>
+      <li><span class="date">12/2026</span><span>Ra mắt các trang dự án giao diện não–máy tính thực hiện tại UTS
+        (<a href="projects/bri/">giao diện não–robot</a>, <a href="projects/bbs/">đồng bộ não–não</a>) và các dự án <a href="projects/tnm-1/">TNM-1</a>,
+        <a href="projects/pillbot/">PillBot VMU-PB1</a>, <a href="projects/alley-cart/">xe gom rác ngõ hẹp</a>
+        và <a href="projects/cabin-ventilation/">thông gió xe đỗ</a>, kèm video mô phỏng.</span></li>
+      <li><span class="date">11/2026</span><span>Bài báo <i>Metacognition Prediction in Human-AI Collaboration</i> được chấp nhận đăng trên
+        <b>IEEE Transactions on Artificial Intelligence</b>.</span></li>
+      <li><span class="date">10/2026</span><span>Bắt đầu hướng dẫn đề tài NCKH sinh viên VMU về làm mát xe đỗ bằng thông gió qua các
+        khoang rỗng thân xe (2026–2027).</span></li>
+      <li><span class="date">2026</span><span>Bài báo về điều khiển bậc phân số thời gian cố định cho máy đào tự hành được đăng trên
+        <b>Automation in Construction</b>.</span></li>
+      <li><span class="date">2026</span><span>Bài báo về nền tảng EEG nhúng giải mã SSVEP thời gian thực được đăng trên
+        <b>IEEE Transactions on Instrumentation and Measurement</b>.</span></li>
+      <li><span class="date">2025</span><span>Bài tổng quan về hệ thống giao diện não–máy tính dùng AI biên được đăng trên
+        <b>IEEE Transactions on Neural Systems and Rehabilitation Engineering</b>.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section class="soft" id="projects">
+  <div class="container">
+    <div class="section-title"><h2>Dự án</h2><div class="rule"></div></div>
+    <p class="muted">Các dự án giao diện não–máy tính tại Đại học Công nghệ Sydney và các dự án kỹ thuật hiện tại ở Trường Đại học Hàng hải
+      Việt Nam. Mỗi trang có mô tả hệ thống, video và các bài báo liên quan hoặc tình trạng hiện tại.</p>
+    <div class="cards">
+      <a class="card" href="projects/bri/">
+        <div class="media"><video autoplay muted loop playsinline preload="metadata" poster="../static/videos/bri/poster.jpg">
+          <source src="../static/videos/bri/teaser.mp4" type="video/mp4"></video></div>
+        <div class="body">
+          <h3>Giao diện não–robot tăng cường (BRI)</h3>
+          <p>Giải mã EEG thời gian thực để điều khiển robot mặt đất và drone bằng cách nhìn vào các mục tiêu nhấp nháy đặt trong thực tế
+             tăng cường trên kính HoloLens&nbsp;2 hoặc hiển thị trên điện thoại.</p>
+          <div class="tags"><span class="tag">BCI</span><span class="tag">SSVEP · AR</span><span class="tag">Điều khiển robot</span><span class="tag status">UTS</span></div>
+        </div>
+      </a>
+      <a class="card" href="projects/bbs/">
+        <div class="media"><video autoplay muted loop playsinline preload="metadata" poster="../static/videos/bbs/poster.jpg">
+          <source src="../static/videos/bbs/teaser.mp4" type="video/mp4"></video></div>
+        <div class="body">
+          <h3>Đồng bộ não–não trong nhóm (BBS)</h3>
+          <p>Ghi EEG đồng thời của từng cặp người cùng tìm vật thể ngụy trang và chia sẻ ánh nhìn: động học ra quyết định, đồng bộ
+             não–não và dự đoán mức độ hợp tác của nhóm.</p>
+          <div class="tags"><span class="tag">Hyperscanning</span><span class="tag">Ánh nhìn</span><span class="tag">Cộng tác người–AI</span><span class="tag status">UTS</span></div>
+        </div>
+      </a>
+      <a class="card" href="projects/tnm-1/">
+        <div class="media"><video autoplay muted loop playsinline preload="metadata" poster="../static/videos/tnm-1/poster.jpg">
+          <source src="../static/videos/tnm-1/teaser.mp4" type="video/mp4"></video></div>
+        <div class="body">
+          <h3>Tàu ngầm mini TNM-1</h3>
+          <p>Phương tiện vỏ ngập nước dài 1,4 m, kiểm tra vỏ tàu đang neo ở chế độ ROV có cáp và khảo sát luồng cảng ở chế độ AUV.
+             Sáu chân vịt, vành cảm biến xoay 180° và cột ăng-ten gập.</p>
+          <div class="tags"><span class="tag">Robot hàng hải</span><span class="tag">Mô hình Fossen 6 bậc tự do</span><span class="tag status">Thiết kế &amp; mô phỏng</span></div>
+        </div>
+      </a>
+      <a class="card" href="projects/pillbot/">
+        <div class="media"><video autoplay muted loop playsinline preload="metadata" poster="../static/videos/pillbot/card_poster.jpg">
+          <source src="../static/videos/pillbot/teaser.mp4" type="video/mp4"></video></div>
+        <div class="body">
+          <h3>Viên nang tự bơi PillBot VMU-PB1</h3>
+          <p>Viên nang nội soi Ø13 × 31,5 mm tự bơi trong dạ dày chứa đầy nước bằng bốn chân vịt siêu nhỏ trong ống, quan sát bằng hai
+             camera và đánh dấu polyp.</p>
+          <div class="tags"><span class="tag">Robot y tế</span><span class="tag">Thủy động lực vi mô</span><span class="tag status">Thiết kế &amp; mô phỏng</span></div>
+        </div>
+      </a>
+      <a class="card" href="projects/alley-cart/">
+        <div class="media"><video autoplay muted loop playsinline preload="metadata" poster="../static/videos/alley-cart/poster.jpg">
+          <source src="../static/videos/alley-cart/teaser.mp4" type="video/mp4"></video></div>
+        <div class="body">
+          <h3>Xe gom rác tự hành cho ngõ hẹp</h3>
+          <p>Xe điện đi theo công nhân trong ngõ rộng 1,5 m, nhặt túi rác phân loại theo màu bằng tay máy SCARA và phân vào ba thùng.</p>
+          <div class="tags"><span class="tag">Phương tiện thông minh</span><span class="tag">Robot di động có tay máy</span><span class="tag status">Thiết kế &amp; mô phỏng</span></div>
+        </div>
+      </a>
+      <a class="card" href="projects/cabin-ventilation/">
+        <div class="media"><img src="../static/images/cabin-ventilation/cfd_streamlines.jpg" alt="Đường dòng CFD trong khoang xe" loading="lazy"></div>
+        <div class="body">
+          <h3>Làm mát xe đỗ qua các khoang rỗng thân xe</h3>
+          <p>Quạt đẩy–hút dùng pin mặt trời đưa không khí qua ngưỡng cửa, các trụ và trần của xe đang đỗ. Mô hình mạng nhiệt, CFD
+             OpenFOAM và mô hình thay thế bằng AI cho sáu phân khúc xe.</p>
+          <div class="tags"><span class="tag">Nhiệt ô tô</span><span class="tag">CFD + AI</span><span class="tag status">Đề tài sinh viên</span></div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PUBLICATIONS ============ -->
+<section id="publications">
+  <div class="container narrow">
+    <div class="section-title"><h2>Công bố khoa học</h2><div class="rule"></div></div>
+    <p class="muted small">Các bài báo đã đăng và đã được chấp nhận (giữ nguyên tên tiếng Anh). <span class="badge j">Tạp chí</span> <span class="badge c">Hội nghị</span>
+      <span class="badge w">Workshop</span>. Danh sách đầy đủ trên <a href="https://scholar.google.com/citations?user=DMn5WRcAAAAJ&amp;hl=vi">Google Scholar</a>.</p>
+    <div class="pub-year">2026</div>
+    <ul class="pubs">
+      <li class="pub">
+        <div class="title">Metacognition Prediction in Human-AI Collaboration</div>
+        <div class="authors"><b>Xuan-The Tran</b>, Thomas Do, Nikhil R. Pal, Tzyy-Ping Jung, Chin-Teng Lin</div>
+        <div class="venue"><span class="badge j">Tạp chí</span> IEEE Transactions on Artificial Intelligence, 2026 (bản trực tuyến sớm)</div>
+        <div class="links"><a href="https://doi.org/10.1109/TAI.2026.3750820">DOI</a></div>
+      </li>
+      <li class="pub">
+        <div class="title">Generalized-damping fixed-time fractional-order control with lumped disturbance compensation for underactuated construction robots: Application to autonomous excavators</div>
+        <div class="authors">Hoang Quoc Dong, Nguyen Quoc Sang, Le Anh Tuan, <b>Tran Xuan The</b>, Phung Minh Hiep, Nguyen Manh Cuong</div>
+        <div class="venue"><span class="badge j">Tạp chí</span> Automation in Construction, vol. 188, 106982, 2026</div>
+        <div class="links"><a href="https://doi.org/10.1016/j.autcon.2026.106982">DOI</a></div>
+      </li>
+      <li class="pub">
+        <div class="title">Design and Quantitative Evaluation of an Embedded EEG Instrumentation Platform for Real-Time SSVEP Decoding</div>
+        <div class="authors">Manh-Dat Nguyen, Thomas Do, Nguyen Thanh Trung Le, <b>Xuan-The Tran</b>, Fred Chang, Chin-Teng Lin</div>
+        <div class="venue"><span class="badge j">Tạp chí</span> IEEE Transactions on Instrumentation and Measurement, vol. 75, 4011314, 2026</div>
+        <div class="links"><a href="https://doi.org/10.1109/TIM.2026.3712961">DOI</a><a href="https://arxiv.org/abs/2601.01772">arXiv</a></div>
+      </li>
+      <li class="pub">
+        <div class="title">Smart Port Technologies: A Scoping Review</div>
+        <div class="authors"><b>Xuan-The Tran</b>, Quoc Dong Hoang, Anh Tuan Le</div>
+        <div class="venue"><span class="badge j">Tạp chí</span> International Journal of Maritime Science and Technology (IJMST)</div>
+      </li>
+    </ul>
+
+    <div class="pub-year">2025</div>
+    <ul class="pubs">
+      <li class="pub">
+        <div class="title">Edge AI-Brain–Computer Interfaces System: A Survey</div>
+        <div class="authors">Manh-Dat Nguyen, Thomas Do, <b>Xuan-The Tran</b>, Quoc-Toan Nguyen, Chin-Teng Lin</div>
+        <div class="venue"><span class="badge j">Tạp chí</span> IEEE Transactions on Neural Systems and Rehabilitation Engineering, vol. 33, pp. 4051–4066, 2025</div>
+        <div class="links"><a href="https://doi.org/10.1109/TNSRE.2025.3618688">DOI</a></div>
+      </li>
+      <li class="pub">
+        <div class="title">Transforming Brainwaves into Language: EEG Microstates Meet Text Embedding Models for Dementia Detection</div>
+        <div class="authors">Quoc-Toan Nguyen, Linh Le, <b>Xuan-The Tran</b>, Dorothy Bai, Nghia Duong-Trung, Thomas Do, Chin-Teng Lin</div>
+        <div class="venue"><span class="badge w">Workshop</span> ACL 2025 Student Research Workshop, pp. 186–202</div>
+        <div class="links"><a href="https://doi.org/10.18653/v1/2025.acl-srw.12">DOI</a></div>
+      </li>
+    </ul>
+
+    <div class="pub-year">2024</div>
+    <ul class="pubs">
+      <li class="pub">
+        <div class="title">Multimodal fusion for anticipating human decision performance</div>
+        <div class="authors"><b>Xuan-The Tran</b>, Thomas Do, Nikhil R. Pal, Tzyy-Ping Jung, Chin-Teng Lin</div>
+        <div class="venue"><span class="badge j">Tạp chí</span> Scientific Reports, vol. 14, 2024</div>
+        <div class="links"><a href="https://doi.org/10.1038/s41598-024-63651-2">DOI</a></div>
+      </li>
+      <li class="pub">
+        <div class="title">EEG-SSM: Leveraging State-Space Model for Dementia Detection</div>
+        <div class="authors"><b>Xuan-The Tran</b>, Linh Le, Quoc-Toan Nguyen, Thomas Do, Chin-Teng Lin</div>
+        <div class="venue"><span class="badge w">Workshop</span> IJCAI 2024 Workshop on AI for Time Series (AI4TS)</div>
+        <div class="links"><a href="https://arxiv.org/abs/2407.17801">arXiv</a></div>
+      </li>
+      <li class="pub">
+        <div class="title">EEG-Based Contrastive Learning Models for Object Perception Using Multisensory Image-Audio Stimuli</div>
+        <div class="authors"><b>Xuan-The Tran</b>, Quoc-Toan Nguyen, Linh Le, Thomas Do, Chin-Teng Lin</div>
+        <div class="venue"><span class="badge w">Workshop</span> 1st International Workshop on Brain-Computer Interfaces for Multimedia Understanding (ACM), pp. 39–47, 2024</div>
+        <div class="links"><a href="https://doi.org/10.1145/3688862.3689116">DOI</a></div>
+      </li>
+      <li class="pub">
+        <div class="title">FairAD-XAI: Evaluation Framework for Explainable AI Methods in Alzheimer's Disease Detection with Fairness-in-the-loop</div>
+        <div class="authors">Quoc-Toan Nguyen, Linh Le, <b>Xuan-The Tran</b>, Thomas Do, Chin-Teng Lin</div>
+        <div class="venue"><span class="badge w">Workshop</span> Companion of the 2024 ACM International Joint Conference on Pervasive and Ubiquitous Computing (UbiComp), pp. 870–876</div>
+        <div class="links"><a href="https://doi.org/10.1145/3675094.3678998">DOI</a></div>
+      </li>
+    </ul>
+
+    <div class="pub-year">2023</div>
+    <ul class="pubs">
+      <li class="pub">
+        <div class="title">Improving CCA Algorithms on SSVEP Classification with Reinforcement Learning Based Temporal Filtering</div>
+        <div class="authors">Liang Ou, Thomas Do, <b>Xuan-The Tran</b>, Daniel Leong, Yu-Cheng Chang, Yu-Kai Wang, Chin-Teng Lin</div>
+        <div class="venue"><span class="badge c">Hội nghị</span> AI 2023: Advances in Artificial Intelligence (AJCAI), LNCS, pp. 376–386</div>
+        <div class="links"><a href="https://doi.org/10.1007/978-981-99-8391-9_30">DOI</a></div>
+      </li>
+      <li class="pub">
+        <div class="title">Early Detection of Human Decision-Making in Concealed Object Visual Searching Tasks: An EEG-BiLSTM Study</div>
+        <div class="authors"><b>Xuan-The Tran</b>, Thomas Tien-Thong Do, Chin-Teng Lin</div>
+        <div class="venue"><span class="badge c">Hội nghị</span> 45th Annual International Conference of the IEEE Engineering in Medicine &amp; Biology Society (EMBC), 2023</div>
+        <div class="links"><a href="https://doi.org/10.1109/EMBC40787.2023.10340547">DOI</a></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ STUDENTS ============ -->
+<section class="soft" id="students">
+  <div class="container">
+    <div class="section-title"><h2>Sinh viên &amp; hợp tác</h2><div class="rule"></div></div>
+    <div class="two-col">
+      <div class="box">
+        <h3><i class="fa-solid fa-user-graduate"></i>&nbsp; Sinh viên nghiên cứu</h3>
+        <ul class="clean">
+          <li>Đề tài NCKH sinh viên VMU (2026–2027): mô phỏng thông gió qua các khoang rỗng thân xe cho xe đang đỗ, cùng nhóm sinh viên
+              ngành Kỹ thuật ô tô. <a href="projects/cabin-ventilation/">Trang dự án</a>.</li>
+          <li>Cuộc thi Sáng tạo Kỹ thuật VMU × PEGATRON 2026: hai đội do tôi hướng dẫn đạt giải Nhất (KTO65ĐH-N01) và giải Ba
+              (KTO65ĐH-N02) với hệ thống băng tải phân loại theo chiều cao điều khiển bằng Raspberry Pi Pico 2.
+              <a href="students/">Trang hướng dẫn sinh viên</a>.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3><i class="fa-solid fa-handshake"></i>&nbsp; Tham gia hoặc hợp tác</h3>
+        <p>Tôi luôn chào đón sinh viên VMU muốn chế tạo và mô phỏng máy móc thật: phương tiện ngầm, xe điện, robot y tế cỡ nhỏ, hoặc
+           AI cho dữ liệu kỹ thuật. Nền tảng tốt để bắt đầu là Python, CAD và sự tò mò về cách mọi thứ chuyển động.</p>
+        <p class="small muted">Doanh nghiệp và bệnh viện quan tâm thử nghiệm các thiết bị này xin vui lòng liên hệ.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="container narrow">
+    <div class="section-title"><h2>Liên hệ</h2><div class="rule"></div></div>
+    <p><i class="fa-solid fa-location-dot"></i>&nbsp; Viện Cơ khí, Trường Đại học Hàng hải Việt Nam, 484 Lạch Tray, Hải Phòng<br>
+       <i class="fa-solid fa-envelope"></i>&nbsp; <a href="mailto:eg.tranxuanthe@gmail.com">eg.tranxuanthe@gmail.com</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    © 2026 Trần Xuân Thế · Video mô phỏng dựng từ mô hình CAD và mô hình động lực học của tác giả ·
+    Bố cục trang dự án theo mẫu <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> · <a href="../">English</a>
+  </div>
+</footer>
+
+</body>
+</html>

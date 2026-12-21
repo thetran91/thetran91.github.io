@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giao diện não–robot tăng cường (aBRI): Điều khiển robot bằng SSVEP trong thực tế tăng cường</title>
+  <meta name="description" content="Giải mã EEG thời gian thực để điều khiển robot mặt đất và drone qua các mục tiêu nhấp nháy đặt trong thực tế tăng cường. Đại học Công nghệ Sydney.">
+  <meta property="og:image" content="https://thetran91.github.io/static/videos/bri/poster.jpg">
+  <link rel="alternate" hreflang="en" href="https://thetran91.github.io/projects/bri/">
+  <link rel="icon" href="../../../static/images/profile.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Castoro&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../../../static/css/site.css">
+</head>
+<body class="proj">
+
+<div class="container narrow">
+  <div class="proj-hero">
+    <h1>Giao diện não–robot tăng cường: Điều khiển robot bằng SSVEP trong thực tế tăng cường</h1>
+    <div class="sub">Giải mã EEG thời gian thực để điều khiển robot mặt đất và drone không cần dùng tay</div>
+    <div class="authors"><a href="../../">TS. Trần Xuân Thế</a> và các đồng nghiệp</div>
+    <div class="affil">Phòng thí nghiệm Trí tuệ tính toán và Giao diện não–máy tính (CIBCI), Đại học Công nghệ Sydney (UTS)</div>
+    <div class="btns">
+      <a class="btn" href="#video"><i class="fa-solid fa-film"></i> Video</a>
+      <a class="btn" href="https://www.youtube.com/watch?v=hs8hjdoSKNQ"><i class="fa-brands fa-youtube"></i> YouTube</a>
+      <a class="btn" href="#publications"><i class="fa-solid fa-file-lines"></i> Bài báo liên quan</a>
+      <a class="btn" href="../../../projects/bri/"><i class="fa-solid fa-language"></i> English</a>
+      <a class="btn" href="../../#projects"><i class="fa-solid fa-house"></i> Tất cả dự án</a>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="teaser" id="video">
+    <video controls muted autoplay loop playsinline preload="metadata" poster="../../../static/videos/bri/poster.jpg">
+      <source src="../../../static/videos/bri/arena_robot.mp4" type="video/mp4">
+    </video>
+  </div>
+  <p class="caption">Người dùng đội mũ điện cực EEG và kính hiển thị gắn đầu điều khiển một robot mặt đất cỡ nhỏ trong sa bàn bằng
+    cách nhìn vào các mục tiêu nhấp nháy hiện trong kính.</p>
+</div>
+
+<div class="container narrow">
+  <section>
+    <h2>Tổng quan</h2>
+    <p class="lead">
+      Mục tiêu của dự án là giải mã tín hiệu điện não (EEG) của một người theo thời gian thực và chuyển thành lệnh điều khiển robot,
+      để có thể điều khiển robot mà không cần tay hay giọng nói. Điều này có ý nghĩa với người khuyết tật vận động, và với người vận
+      hành đang bận cả hai tay. Chúng tôi dùng điện thế gợi thị giác trạng thái ổn định (SSVEP): mỗi lệnh là một mục tiêu nhấp nháy ở
+      tần số riêng, và khi nhìn vào mục tiêu đó, vỏ não thị giác sinh ra một nhịp cùng tần số mà bộ giải mã có thể nhận ra trong vài giây.
+    </p>
+    <p class="lead">
+      Thay vì màn hình cố định, các mục tiêu nhấp nháy được hiển thị trên điện thoại thông minh hoặc trong thực tế tăng cường (AR) trên
+      kính Microsoft HoloLens&nbsp;2. Trong AR, các mục tiêu được gắn vào bề mặt thật, nên người dùng có thể nhìn robot và các lệnh trong
+      cùng một khung nhìn khi đang di chuyển. Bối cảnh "phối cảnh" này khó giải mã SSVEP hơn, vì độ sâu, cách bố trí mục tiêu và chuyển
+      động đầu đều làm thay đổi tín hiệu.
+    </p>
+    <div class="facts">
+      <div class="fact"><b>6 mục tiêu</b><span>nhấp nháy ở 7,0–11,0 Hz</span></div>
+      <div class="fact"><b>EEG ướt + khô</b><span>LiveAmp 64 kênh, Mentalab Explore 8 kênh</span></div>
+      <div class="fact"><b>Điện thoại + AR</b><span>giao diện điện thoại và HoloLens&nbsp;2</span></div>
+      <div class="fact"><b>Robot + drone</b><span>robot mặt đất trong sa bàn, drone nhỏ trong nhà</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Hệ thống và mô hình thí nghiệm</h2>
+    <figure class="fig">
+      <img src="../../../static/images/bri/paradigm.jpg" alt="Giao diện và bố trí sa bàn" loading="lazy" style="max-width:620px;margin:0 auto">
+      <figcaption>(A–B) Giao diện trên điện thoại và trên kính gắn đầu. (C) Sa bàn với các điểm đích đánh số và hình chiếu từ trên xuống.</figcaption>
+    </figure>
+    <div class="fig-grid">
+      <figure class="fig"><img src="../../../static/images/bri/arena.jpg" alt="Người dùng điều khiển robot trong sa bàn" loading="lazy">
+        <figcaption>Thí nghiệm trong sa bàn robot.</figcaption></figure>
+      <figure class="fig"><img src="../../../static/images/bri/hololens_pov.jpg" alt="Góc nhìn qua HoloLens" loading="lazy">
+        <figcaption>Toàn cảnh phòng (trên) và hình ảnh nhìn qua kính (dưới).</figcaption></figure>
+    </div>
+    <ul class="clean">
+      <li><b>Cấu trúc một lượt thử.</b> Nghỉ (3 s), gợi ý mục tiêu (1 s), nhấp nháy (4 s); cửa sổ 2 s sau khi bắt đầu nhấp nháy được dùng để giải mã.</li>
+      <li><b>Phần cứng.</b> EEG ướt với LiveAmp không dây 64 kênh (Brain Products), EEG khô với 8 kênh vùng chẩm trên Mentalab Explore;
+          kích thích thị giác được xây dựng trong Unity với Mixed Reality Toolkit.</li>
+      <li><b>Giải mã.</b> Từ các phương pháp không cần huấn luyện như CCA đến các bộ giải mã học máy, chú trọng thời gian hiệu chuẩn ngắn
+          và khả năng chạy trên phần cứng nhúng công suất thấp.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Điều khiển drone trong thực tế tăng cường</h2>
+    <figure class="fig">
+      <video controls muted loop playsinline preload="metadata" poster="../../../static/videos/bri/drone_poster.jpg">
+        <source src="../../../static/videos/bri/hololens_drone.mp4" type="video/mp4">
+      </video>
+      <figcaption>Hai người dùng đeo kính AR dẫn các drone nhỏ tới các điểm đích đánh số. Trên: toàn cảnh phòng. Dưới: hình ảnh mỗi người nhìn thấy.</figcaption>
+    </figure>
+    <figure class="fig">
+      <div style="position:relative;padding-top:56.25%;border-radius:10px;overflow:hidden;border:1px solid var(--line)">
+        <iframe src="https://www.youtube-nocookie.com/embed/hs8hjdoSKNQ" title="Brain Robotics Interface"
+          style="position:absolute;inset:0;width:100%;height:100%;border:0"
+          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <figcaption>"Brain Robotics Interface", video do Quân đội Úc đăng trên YouTube (tiếng Anh).</figcaption>
+    </figure>
+  </section>
+
+  <section id="publications">
+    <h2>Bài báo liên quan</h2>
+    <ul class="pubs">
+      <li class="pub">
+        <div class="title">Design and Quantitative Evaluation of an Embedded EEG Instrumentation Platform for Real-Time SSVEP Decoding</div>
+        <div class="authors">Manh-Dat Nguyen, Thomas Do, Nguyen Thanh Trung Le, <b>Xuan-The Tran</b>, Fred Chang, Chin-Teng Lin</div>
+        <div class="venue">IEEE Transactions on Instrumentation and Measurement, 2026</div>
+        <div class="links"><a href="https://doi.org/10.1109/TIM.2026.3712961">DOI</a><a href="https://arxiv.org/abs/2601.01772">arXiv</a></div>
+      </li>
+      <li class="pub">
+        <div class="title">Edge AI-Brain–Computer Interfaces System: A Survey</div>
+        <div class="authors">Manh-Dat Nguyen, Thomas Do, <b>Xuan-The Tran</b>, Quoc-Toan Nguyen, Chin-Teng Lin</div>
+        <div class="venue">IEEE Transactions on Neural Systems and Rehabilitation Engineering, 2025</div>
+        <div class="links"><a href="https://doi.org/10.1109/TNSRE.2025.3618688">DOI</a></div>
+      </li>
+      <li class="pub">
+        <div class="title">Improving CCA Algorithms on SSVEP Classification with Reinforcement Learning Based Temporal Filtering</div>
+        <div class="authors">Liang Ou, Thomas Do, <b>Xuan-The Tran</b>, Daniel Leong, Yu-Cheng Chang, Yu-Kai Wang, Chin-Teng Lin</div>
+        <div class="venue">AI 2023: Advances in Artificial Intelligence (AJCAI), LNCS</div>
+        <div class="links"><a href="https://doi.org/10.1007/978-981-99-8391-9_30">DOI</a></div>
+      </li>
+    </ul>
+  </section>
+</div>
+
+<footer>
+  <div class="container">© 2026 Trần Xuân Thế · <a href="../../">Trang chủ</a> · <a href="../../../projects/bri/">English</a> ·
+    Bố cục theo mẫu <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a></div>
+</footer>
+</body>
+</html>

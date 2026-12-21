@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Làm mát xe đỗ qua các khoang rỗng thân xe bằng quạt đẩy–hút dùng pin mặt trời</title>
+  <meta name="description" content="Khi nào thông gió xe đỗ qua các khoang rỗng thân xe thật sự có lợi? Mô hình mạng nhiệt, CFD OpenFOAM và mô hình thay thế bằng AI cho sáu phân khúc xe.">
+  <meta property="og:image" content="https://thetran91.github.io/static/images/cabin-ventilation/cfd_streamlines.jpg">
+  <link rel="alternate" hreflang="en" href="https://thetran91.github.io/projects/cabin-ventilation/">
+  <link rel="icon" href="../../../static/images/profile.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Castoro&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../../../static/css/site.css">
+</head>
+<body class="proj">
+
+<div class="container narrow">
+  <div class="proj-hero">
+    <h1>Làm mát xe đỗ qua các khoang rỗng thân xe bằng quạt đẩy–hút dùng pin mặt trời</h1>
+    <div class="sub">Đề tài nghiên cứu khoa học sinh viên VMU, 2026–2027</div>
+    <div class="authors"><a href="../../">TS. Trần Xuân Thế</a> (giảng viên hướng dẫn) cùng nhóm sinh viên ngành Kỹ thuật ô tô, VMU</div>
+    <div class="affil">Viện Cơ khí, Trường Đại học Hàng hải Việt Nam</div>
+    <div class="btns">
+      <a class="btn" href="#cfd"><i class="fa-solid fa-wind"></i> CFD</a>
+      <span class="btn off" title="Đang chuẩn bị"><i class="fa-solid fa-file-pdf"></i> Bài báo (đang chuẩn bị)</span>
+      <a class="btn" href="../../../projects/cabin-ventilation/"><i class="fa-solid fa-language"></i> English</a>
+      <a class="btn" href="../../#projects"><i class="fa-solid fa-house"></i> Tất cả dự án</a>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="teaser">
+    <img src="../../../static/images/cabin-ventilation/cfd_streamlines.jpg" alt="Đường dòng CFD trong khoang xe">
+  </div>
+  <p class="caption">Mô phỏng OpenFOAM thông gió đẩy–hút trong một xe SUV cỡ nhỏ đang đỗ: đường dòng đi từ cửa cấp gió ở khoang để chân
+    phía trước (xanh dương) tới khe trên trần (xanh lá), tô màu theo nhiệt độ không khí.</p>
+</div>
+
+<div class="container narrow">
+  <section>
+    <h2>Tổng quan</h2>
+    <p class="lead">
+      Xe đỗ dưới nắng nhiệt đới nóng hơn nhiều so với không khí bên ngoài: gây khó chịu, làm nội thất nhanh xuống cấp và bắt điều hòa
+      làm việc nặng khi người lái quay lại. Quạt nhỏ dùng pin mặt trời có thể thông gió khoang xe khi đỗ, nhưng chỉ một quạt trên
+      trần thì hiệu quả hạn chế. Đề tài này nghiên cứu cách bố trí đẩy–hút dùng chính các khoang rỗng của thân xe làm đường ống: một
+      quạt cấp gần trụ A và ngưỡng cửa đẩy không khí bên ngoài vào ở vị trí thấp, và một quạt hút trong khoang đệm dưới tôn trần phía
+      sau hút không khí nóng ra ở phía trên. Tấm pin mặt trời dẻo trên nóc xe cấp điện trực tiếp cho quạt, không cần ắc quy.
+    </p>
+    <p class="lead">
+      Ý tưởng dùng khoang rỗng thân xe làm đường dẫn khí đã được cấp bằng sáng chế trước đây (US 7,267,386 B2), nhưng chưa có số liệu
+      hiệu quả được công bố. Câu hỏi ở đây mang tính định lượng: <b>khi nào dẫn gió qua khoang rỗng thật sự có lợi</b> so với một quạt
+      trần đơn giản cùng công suất, và câu trả lời thay đổi thế nào theo kích thước xe?
+    </p>
+  </section>
+
+  <section>
+    <h2>Phương pháp</h2>
+    <div class="fig-grid">
+      <figure class="fig"><img src="../../../static/images/cabin-ventilation/exterior.jpg" alt="Bên ngoài xe với pin mặt trời trên nóc" loading="lazy">
+        <figcaption>Xe SUV cỡ nhỏ đại diện, có tấm pin mặt trời dẻo trên nóc và các cụm lỗ thông gió.</figcaption></figure>
+      <figure class="fig"><img src="../../../static/images/cabin-ventilation/xray.jpg" alt="Đường không khí qua các khoang rỗng thân xe" loading="lazy">
+        <figcaption>Đường đi của không khí: kênh ngưỡng cửa (xanh dương), quạt cấp (tím), khoang đệm trần và quạt hút (đỏ).</figcaption></figure>
+    </div>
+    <ul class="clean">
+      <li><b>Hình học.</b> Sáu phân khúc xe đại diện, từ xe mini 4 chỗ đến SUV 7 chỗ, được dựng thành mô hình CAD tham số từ các kích
+          thước đã công bố; không mô phỏng lại kiểu dáng của hãng xe nào.</li>
+      <li><b>Mô hình mạng nhiệt.</b> Mô hình RC tập trung cho khoang xe, kính và thân xe, chạy theo số liệu thời tiết và bức xạ mặt trời
+          theo giờ, có đường đặc tính quạt và công suất pin mặt trời, cho cả sáu phân khúc.</li>
+      <li><b>CFD.</b> Mô phỏng 3D bằng OpenFOAM cho ba phân khúc và bốn trường hợp: đóng kín, đối lưu tự nhiên, chạy quạt, và hé cửa kính.</li>
+      <li><b>Mô hình thay thế bằng AI.</b> Mô hình quá trình Gauss huấn luyện trên 600 mẫu từ mô hình RC (R² = 0,99) dùng để vẽ vùng hòa vốn
+          và mặt Pareto theo các thông số quạt, lỗ thông gió và loại xe.</li>
+    </ul>
+  </section>
+
+  <section id="cfd">
+    <h2>Kết quả sơ bộ</h2>
+    <div class="fig-grid">
+      <figure class="fig"><img src="../../../static/images/cabin-ventilation/cfd_midplane_closed.jpg" alt="Nhiệt độ khoang xe đóng kín" loading="lazy">
+        <figcaption>Khoang xe đóng kín, trường nhiệt độ trên mặt phẳng giữa.</figcaption></figure>
+      <figure class="fig"><img src="../../../static/images/cabin-ventilation/cfd_midplane.jpg" alt="Nhiệt độ khoang xe có thông gió" loading="lazy">
+        <figcaption>Quạt đẩy–hút với khe trần phía trước: không khí mát đi vào ở khoang để chân (mũi tên thể hiện vận tốc).</figcaption></figure>
+    </div>
+    <ul class="clean">
+      <li>Theo mô hình RC, khoang xe đóng kín trong mùa hè Hải Phòng nóng hơn môi trường 29–31 K; thông gió đẩy–hút đưa mức này
+          xuống khoảng 10 K.</li>
+      <li>Một quạt trần đơn giản dùng cùng quạt và cùng tấm pin cho kết quả gần như tương đương. Dẫn gió qua khoang rỗng chỉ thắng khi
+          diện tích lỗ thông gió trên vỏ xe, chứ không phải quạt, là yếu tố giới hạn lưu lượng, và ngay cả khi đó cũng chỉ hơn chút ít.
+          Vì vậy câu trả lời cho câu hỏi "khi nào có lợi" là một vùng hẹp, và đó chính là kết quả đề tài sẽ kiểm chứng.</li>
+      <li>Vị trí khe trần chủ yếu phân bố lại nhiệt giữa hàng ghế trước và sau, chứ không làm giảm nhiệt độ trung bình.</li>
+    </ul>
+    <div class="note"><b>Tình trạng.</b> Kết quả còn sơ bộ: các mô phỏng CFD là bài toán dừng và mô hình RC chưa được hiệu chỉnh.
+      Bước tiếp theo: CFD không dừng có tính lực nổi, mô hình CAD khoang xe chi tiết hơn do nhóm sinh viên dựng, và đo đạc thực địa
+      chi phí thấp trên một xe thật đang đỗ để kiểm chứng mô hình.</div>
+  </section>
+
+  <section>
+    <h2>Trích dẫn dự án</h2>
+    <pre class="bibtex">@misc{tran2026cabinvent,
+  author       = {Tran, Xuan-The},
+  title        = {Cooling Parked Cars Through Body Cavities with Solar Push-Pull Fans},
+  year         = {2026},
+  howpublished = {\url{https://thetran91.github.io/projects/cabin-ventilation/}}
+}</pre>
+  </section>
+</div>
+
+<footer>
+  <div class="container">© 2026 Trần Xuân Thế · <a href="../../">Trang chủ</a> · <a href="../../../projects/cabin-ventilation/">English</a> ·
+    Bố cục theo mẫu <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a></div>
+</footer>
+</body>
+</html>

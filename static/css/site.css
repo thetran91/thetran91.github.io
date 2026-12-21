@@ -178,3 +178,5 @@ pre.bibtex { background: var(--bg-soft); padding: 16px; border-radius: 8px; over
 
 /* student page */
 h3.sub-h { text-align: center; font-weight: 600; color: var(--muted, #555); margin-top: -.4rem; }
+.nav ul a.lang { border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; font-weight: 600; }
+@media (max-width: 760px) { .nav ul a.lang { border: 0; border-radius: 0; padding: 12px 24px; } }

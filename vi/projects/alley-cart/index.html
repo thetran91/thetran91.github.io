@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xe điện gom rác tự hành cho ngõ hẹp</title>
+  <meta name="description" content="Xe điện gom rác tự hành đi theo công nhân trong ngõ rộng 1,5 m, nhặt túi rác phân loại theo màu bằng tay máy SCARA và phân vào ba thùng. Thiết kế, mô phỏng và video.">
+  <meta property="og:image" content="https://thetran91.github.io/static/images/alley-cart/overview.jpg">
+  <link rel="alternate" hreflang="en" href="https://thetran91.github.io/projects/alley-cart/">
+  <link rel="icon" href="../../../static/images/profile.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Castoro&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../../../static/css/site.css">
+</head>
+<body class="proj">
+
+<div class="container narrow">
+  <div class="proj-hero">
+    <h1>Xe điện gom rác tự hành cho ngõ hẹp</h1>
+    <div class="sub">Đi theo công nhân, nhặt túi rác phân loại theo màu và phân loại ngay trên xe</div>
+    <div class="authors"><a href="../../">TS. Trần Xuân Thế</a></div>
+    <div class="affil">Viện Cơ khí, Trường Đại học Hàng hải Việt Nam</div>
+    <div class="btns">
+      <a class="btn" href="#video"><i class="fa-brands fa-youtube"></i> Video</a>
+      <span class="btn off" title="Đang chuẩn bị"><i class="fa-solid fa-file-pdf"></i> Bài báo (đang chuẩn bị)</span>
+      <span class="btn off" title="Sẽ công bố cùng bài báo"><i class="fa-brands fa-github"></i> Mã nguồn (sắp có)</span>
+      <a class="btn" href="../../../projects/alley-cart/"><i class="fa-solid fa-language"></i> English</a>
+      <a class="btn" href="../../#projects"><i class="fa-solid fa-house"></i> Tất cả dự án</a>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="teaser" id="video">
+    <video controls muted autoplay loop playsinline preload="metadata" poster="../../../static/videos/alley-cart/poster.jpg">
+      <source src="../../../static/videos/alley-cart/alley_cart.mp4" type="video/mp4">
+    </video>
+  </div>
+  <p class="caption">Một chuyến gom rác trong ngõ rộng 1,5 m: xe đi theo công nhân, phát hiện túi rác cạnh tường, dùng tay máy SCARA
+    gắp từng túi ở phần cổ túi và thả vào thùng đúng màu, dựng vách nới khi thùng đầy, rồi kết thúc ở chế độ trợ lực và chế độ đẩy
+    tay. Mô phỏng động học trong MuJoCo. Chữ trong video là tiếng Anh.</p>
+</div>
+
+<div class="container narrow">
+  <section>
+    <h2>Tổng quan</h2>
+    <p class="lead">
+      Nhiều hộ gia đình ở các đô thị Việt Nam sống trong những con ngõ hẹp dưới 1,5 m. Rác được thu gom vào ban đêm bằng xe đẩy tay,
+      thường bị chở quá tải, còn các xe điện kéo cỡ nhỏ thì không quay đầu được trong ngõ. Phần lớn các hộ để túi rác trước cửa
+      thay vì trao tận tay công nhân. Nếu túi rác được phân loại theo màu ngay tại nhà (đỏ cho rác vô cơ, xanh lá cho rác hữu cơ,
+      vàng cho rác hỗn hợp), thì chính khâu thu gom có thể phân loại chúng.
+    </p>
+    <p class="lead">
+      Chiếc xe này được thiết kế cho việc đó. Nó giữ kích thước của một chiếc xe đẩy tay, tự đi theo công nhân, nhặt túi rác bằng
+      tay máy và thả từng túi vào đúng thùng. Khi hết pin, xe vẫn đẩy được như một chiếc xe gom bình thường.
+    </p>
+    <div class="facts">
+      <div class="fact"><b>1,5 m</b><span>bề rộng ngõ mục tiêu</span></div>
+      <div class="fact"><b>6 bánh, 48 V</b><span>dẫn động bánh giữa, quay tại chỗ</span></div>
+      <div class="fact"><b>3 thùng</b><span>vô cơ · hữu cơ · hỗn hợp</span></div>
+      <div class="fact"><b>+57 %</b><span>thể tích khi dựng vách nới</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Thiết kế</h2>
+    <figure class="fig">
+      <img src="../../../static/images/alley-cart/overview.jpg" alt="Xe gom rác trong ngõ" loading="lazy">
+      <figcaption>Xe đang gắp một túi rác xanh. Tay máy SCARA chạy trên cột nâng đặt giữa các thùng.</figcaption>
+    </figure>
+    <div class="fig-grid">
+      <figure class="fig"><img src="../../../static/images/alley-cart/arm_closeup.jpg" alt="Tay kẹp ở cổ túi rác" loading="lazy">
+        <figcaption>Tay kẹp khép vào cổ túi, ngay dưới nút buộc.</figcaption></figure>
+      <figure class="fig"><img src="../../../static/images/alley-cart/walls_up.jpg" alt="Vách nới dựng lên" loading="lazy">
+        <figcaption>Vách nới lật lên khi các thùng đã đầy.</figcaption></figure>
+      <figure class="fig"><img src="../../../static/images/alley-cart/xray.jpg" alt="Hình nhìn xuyên của xe" loading="lazy">
+        <figcaption>Hình nhìn xuyên các thùng, khung xe và tay máy.</figcaption></figure>
+      <figure class="fig"><img src="../../../static/images/alley-cart/alley_section.jpg" alt="Xe trong mặt cắt ngõ rộng 1,5 m" loading="lazy">
+        <figcaption>Mặt cắt ngõ rộng 1,5 m, tay máy vươn tới túi rác cạnh tường.</figcaption></figure>
+    </div>
+    <h3>Các chế độ làm việc</h3>
+    <table class="results">
+      <tr><th>Chế độ</th><th>Chức năng</th></tr>
+      <tr><td>M0 Đẩy tay</td><td>Hết pin: rơ-le ngắt các pha động cơ và xe được đẩy như xe thường.</td></tr>
+      <tr><td>M1 Trợ lực</td><td>Cảm biến lực ở tay đẩy điều khiển động cơ; công nhân chỉ cần lái hướng.</td></tr>
+      <tr><td>M2 Đi theo</td><td>Xe đi theo thẻ UWB của công nhân với tốc độ đi bộ, trong khi camera quét hai bên ngõ.</td></tr>
+      <tr><td>M3 Học và lặp lại</td><td>Học một lộ trình rồi tự lặp lại, chỉ dùng cho khu vực khép kín (khuôn viên trường, khu công nghiệp).</td></tr>
+    </table>
+    <ul class="clean">
+      <li><b>Gắp túi.</b> Cảm biến thời gian bay ở cổ tay dẫn các ngón Fin Ray tới cổ túi; vít me tự hãm giữ lực kẹp mà không cần
+          điện, và loadcell ghi khối lượng từng túi.</li>
+      <li><b>Năng lượng.</b> Khung xe được thiết kế như một xe điện cỡ nhỏ để giai đoạn hai có thể dùng mô-đun pin xe điện tái sử dụng.</li>
+      <li><b>Dữ liệu.</b> Số túi và khối lượng theo từng thùng, cùng các túi không đúng quy chuẩn bị đánh dấu, được gửi về phường qua mạng 4G.</li>
+    </ul>
+    <div class="note"><b>Tình trạng.</b> Thiết kế ý tưởng, tính chọn động cơ và pin, mô phỏng động học. Cảnh MuJoCo chỉ kiểm tra tầm với
+      và trình tự thao tác; lực tiếp xúc chưa được mô phỏng.</div>
+  </section>
+
+  <section>
+    <h2>Trích dẫn dự án</h2>
+    <pre class="bibtex">@misc{tran2026alleycart,
+  author       = {Tran, Xuan-The},
+  title        = {An Autonomous Electric Collection Cart for Narrow Alleys},
+  year         = {2026},
+  howpublished = {\url{https://thetran91.github.io/projects/alley-cart/}}
+}</pre>
+  </section>
+</div>
+
+<footer>
+  <div class="container">© 2026 Trần Xuân Thế · <a href="../../">Trang chủ</a> · <a href="../../../projects/alley-cart/">English</a> ·
+    Bố cục theo mẫu <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a></div>
+</footer>
+</body>
+</html>
