@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Giao diện não–robot tăng cường (aBRI): Điều khiển robot bằng SSVEP trong thực tế tăng cường</title>
-  <meta name="description" content="Giải mã EEG thời gian thực để điều khiển robot mặt đất và drone qua các mục tiêu nhấp nháy đặt trong thực tế tăng cường. Đại học Công nghệ Sydney.">
+  <title>Giao diện não – robot tăng cường: điều khiển robot bằng SSVEP trong môi trường thực tế tăng cường</title>
+  <meta name="description" content="Giải mã EEG theo thời gian thực để điều khiển robot mặt đất và thiết bị bay không người lái thông qua các mục tiêu nhấp nháy trong môi trường thực tế tăng cường. Trường Đại học Công nghệ Sydney.">
   <meta property="og:image" content="https://thetran91.github.io/static/videos/bri/poster.jpg">
   <link rel="alternate" hreflang="en" href="https://thetran91.github.io/projects/bri/">
   <link rel="icon" href="../../../static/images/profile.svg">
@@ -29,17 +29,16 @@
     </ul>
   </div>
 </nav>
-
 <div class="container narrow">
   <div class="proj-hero">
-    <h1>Giao diện não–robot tăng cường: Điều khiển robot bằng SSVEP trong thực tế tăng cường</h1>
-    <div class="sub">Giải mã EEG thời gian thực để điều khiển robot mặt đất và drone không cần dùng tay</div>
-    <div class="authors"><a href="../../">TS. Trần Xuân Thế</a> và các đồng nghiệp</div>
-    <div class="affil">Phòng thí nghiệm Trí tuệ tính toán và Giao diện não–máy tính (CIBCI), Đại học Công nghệ Sydney (UTS)</div>
+    <h1>Giao diện não – robot tăng cường: điều khiển robot bằng SSVEP trong môi trường thực tế tăng cường</h1>
+    <div class="sub">Giải mã EEG theo thời gian thực để điều khiển robot mặt đất và thiết bị bay không người lái mà không cần dùng tay</div>
+    <div class="authors"><a href="../../">TS. Trần Xuân Thế</a> và cộng sự</div>
+    <div class="affil">Phòng thí nghiệm Trí tuệ tính toán và Giao diện não – máy tính (CIBCI), Trường Đại học Công nghệ Sydney (UTS)</div>
     <div class="btns">
       <a class="btn" href="#video"><i class="fa-solid fa-film"></i> Video</a>
       <a class="btn" href="https://www.youtube.com/watch?v=hs8hjdoSKNQ"><i class="fa-brands fa-youtube"></i> YouTube</a>
-      <a class="btn" href="#publications"><i class="fa-solid fa-file-lines"></i> Bài báo liên quan</a>
+      <a class="btn" href="#publications"><i class="fa-solid fa-file-lines"></i> Công bố liên quan</a>
       <a class="btn" href="../../../projects/bri/"><i class="fa-solid fa-language"></i> English</a>
       <a class="btn" href="../../#projects"><i class="fa-solid fa-house"></i> Tất cả dự án</a>
     </div>
@@ -52,30 +51,31 @@
       <source src="../../../static/videos/bri/arena_robot.mp4" type="video/mp4">
     </video>
   </div>
-  <p class="caption">Người dùng đội mũ điện cực EEG và kính hiển thị gắn đầu điều khiển một robot mặt đất cỡ nhỏ trong sa bàn bằng
-    cách nhìn vào các mục tiêu nhấp nháy hiện trong kính.</p>
+  <p class="caption">Người tham gia đội mũ điện cực EEG và kính hiển thị gắn đầu, điều khiển một robot mặt đất cỡ nhỏ di chuyển trong sa
+    bàn bằng cách nhìn vào các mục tiêu nhấp nháy hiển thị trên kính.</p>
 </div>
 
 <div class="container narrow">
   <section>
     <h2>Tổng quan</h2>
     <p class="lead">
-      Mục tiêu của dự án là giải mã tín hiệu điện não (EEG) của một người theo thời gian thực và chuyển thành lệnh điều khiển robot,
-      để có thể điều khiển robot mà không cần tay hay giọng nói. Điều này có ý nghĩa với người khuyết tật vận động, và với người vận
-      hành đang bận cả hai tay. Chúng tôi dùng điện thế gợi thị giác trạng thái ổn định (SSVEP): mỗi lệnh là một mục tiêu nhấp nháy ở
-      tần số riêng, và khi nhìn vào mục tiêu đó, vỏ não thị giác sinh ra một nhịp cùng tần số mà bộ giải mã có thể nhận ra trong vài giây.
+      Dự án hướng tới giải mã tín hiệu điện não (EEG) theo thời gian thực và chuyển đổi thành lệnh điều khiển robot, cho phép điều khiển
+      mà không cần dùng tay hoặc giọng nói. Giải pháp này có ý nghĩa đối với người khuyết tật vận động và với người vận hành có hai tay
+      đang bận thao tác. Nghiên cứu sử dụng điện thế gợi thị giác trạng thái ổn định (SSVEP): mỗi lệnh ứng với một mục tiêu nhấp nháy ở
+      tần số riêng; khi người dùng nhìn vào mục tiêu, vỏ não thị giác phát sinh dao động cùng tần số, và bộ giải mã có thể nhận biết dao
+      động này trong vài giây.
     </p>
     <p class="lead">
-      Thay vì màn hình cố định, các mục tiêu nhấp nháy được hiển thị trên điện thoại thông minh hoặc trong thực tế tăng cường (AR) trên
-      kính Microsoft HoloLens&nbsp;2. Trong AR, các mục tiêu được gắn vào bề mặt thật, nên người dùng có thể nhìn robot và các lệnh trong
-      cùng một khung nhìn khi đang di chuyển. Bối cảnh "phối cảnh" này khó giải mã SSVEP hơn, vì độ sâu, cách bố trí mục tiêu và chuyển
-      động đầu đều làm thay đổi tín hiệu.
+      Thay vì màn hình cố định, các mục tiêu nhấp nháy được hiển thị trên điện thoại thông minh hoặc trong môi trường thực tế tăng cường
+      (AR) trên kính Microsoft HoloLens&nbsp;2. Trong môi trường AR, các mục tiêu được gắn với bề mặt vật thể thực, nhờ đó người dùng có
+      thể quan sát đồng thời robot và các lệnh điều khiển trong cùng một trường nhìn khi đang di chuyển. Bối cảnh phối cảnh này làm việc
+      giải mã SSVEP khó khăn hơn, do độ sâu, cách bố trí mục tiêu và chuyển động đầu đều làm thay đổi tín hiệu.
     </p>
     <div class="facts">
-      <div class="fact"><b>6 mục tiêu</b><span>nhấp nháy ở 7,0–11,0 Hz</span></div>
-      <div class="fact"><b>EEG ướt + khô</b><span>LiveAmp 64 kênh, Mentalab Explore 8 kênh</span></div>
-      <div class="fact"><b>Điện thoại + AR</b><span>giao diện điện thoại và HoloLens&nbsp;2</span></div>
-      <div class="fact"><b>Robot + drone</b><span>robot mặt đất trong sa bàn, drone nhỏ trong nhà</span></div>
+      <div class="fact"><b>6 mục tiêu</b><span>nhấp nháy ở tần số 7,0–11,0 Hz</span></div>
+      <div class="fact"><b>EEG ướt và khô</b><span>LiveAmp 64 kênh, Mentalab Explore 8 kênh</span></div>
+      <div class="fact"><b>Điện thoại và AR</b><span>giao diện điện thoại và HoloLens&nbsp;2</span></div>
+      <div class="fact"><b>Robot và UAV</b><span>robot mặt đất trong sa bàn, UAV cỡ nhỏ trong nhà</span></div>
     </div>
   </section>
 
@@ -83,30 +83,32 @@
     <h2>Hệ thống và mô hình thí nghiệm</h2>
     <figure class="fig">
       <img src="../../../static/images/bri/paradigm.jpg" alt="Giao diện và bố trí sa bàn" loading="lazy" style="max-width:620px;margin:0 auto">
-      <figcaption>(A–B) Giao diện trên điện thoại và trên kính gắn đầu. (C) Sa bàn với các điểm đích đánh số và hình chiếu từ trên xuống.</figcaption>
+      <figcaption>(A–B) Giao diện trên điện thoại và trên kính gắn đầu. (C) Sa bàn với các điểm đích được đánh số và hình chiếu bằng.</figcaption>
     </figure>
     <div class="fig-grid">
-      <figure class="fig"><img src="../../../static/images/bri/arena.jpg" alt="Người dùng điều khiển robot trong sa bàn" loading="lazy">
+      <figure class="fig"><img src="../../../static/images/bri/arena.jpg" alt="Người tham gia điều khiển robot trong sa bàn" loading="lazy">
         <figcaption>Thí nghiệm trong sa bàn robot.</figcaption></figure>
-      <figure class="fig"><img src="../../../static/images/bri/hololens_pov.jpg" alt="Góc nhìn qua HoloLens" loading="lazy">
-        <figcaption>Toàn cảnh phòng (trên) và hình ảnh nhìn qua kính (dưới).</figcaption></figure>
+      <figure class="fig"><img src="../../../static/images/bri/hololens_pov.jpg" alt="Góc nhìn qua kính HoloLens" loading="lazy">
+        <figcaption>Toàn cảnh phòng thí nghiệm (trên) và hình ảnh quan sát qua kính (dưới).</figcaption></figure>
     </div>
     <ul class="clean">
-      <li><b>Cấu trúc một lượt thử.</b> Nghỉ (3 s), gợi ý mục tiêu (1 s), nhấp nháy (4 s); cửa sổ 2 s sau khi bắt đầu nhấp nháy được dùng để giải mã.</li>
-      <li><b>Phần cứng.</b> EEG ướt với LiveAmp không dây 64 kênh (Brain Products), EEG khô với 8 kênh vùng chẩm trên Mentalab Explore;
-          kích thích thị giác được xây dựng trong Unity với Mixed Reality Toolkit.</li>
-      <li><b>Giải mã.</b> Từ các phương pháp không cần huấn luyện như CCA đến các bộ giải mã học máy, chú trọng thời gian hiệu chuẩn ngắn
-          và khả năng chạy trên phần cứng nhúng công suất thấp.</li>
+      <li><b>Cấu trúc một lượt thử.</b> Nghỉ (3 s), gợi ý mục tiêu (1 s), kích thích nhấp nháy (4 s); cửa sổ 2 s kể từ khi bắt đầu kích thích
+          được sử dụng để giải mã.</li>
+      <li><b>Phần cứng.</b> EEG điện cực ướt với thiết bị không dây LiveAmp 64 kênh (Brain Products); EEG điện cực khô với 8 kênh vùng chẩm trên
+          thiết bị Mentalab Explore; kích thích thị giác được xây dựng trên Unity với Mixed Reality Toolkit.</li>
+      <li><b>Giải mã.</b> Từ các phương pháp không cần huấn luyện như phân tích tương quan chính tắc (CCA) đến các bộ giải mã học máy, chú trọng
+          rút ngắn thời gian hiệu chuẩn và khả năng triển khai trên phần cứng nhúng công suất thấp.</li>
     </ul>
   </section>
 
   <section>
-    <h2>Điều khiển drone trong thực tế tăng cường</h2>
+    <h2>Điều khiển thiết bị bay không người lái trong môi trường thực tế tăng cường</h2>
     <figure class="fig">
       <video controls muted loop playsinline preload="metadata" poster="../../../static/videos/bri/drone_poster.jpg">
         <source src="../../../static/videos/bri/hololens_drone.mp4" type="video/mp4">
       </video>
-      <figcaption>Hai người dùng đeo kính AR dẫn các drone nhỏ tới các điểm đích đánh số. Trên: toàn cảnh phòng. Dưới: hình ảnh mỗi người nhìn thấy.</figcaption>
+      <figcaption>Hai người tham gia đeo kính AR điều khiển các UAV cỡ nhỏ tới những điểm đích được đánh số. Phía trên: toàn cảnh phòng; phía dưới:
+        hình ảnh mỗi người quan sát được.</figcaption>
     </figure>
     <figure class="fig">
       <div style="position:relative;padding-top:56.25%;border-radius:10px;overflow:hidden;border:1px solid var(--line)">
@@ -114,12 +116,12 @@
           style="position:absolute;inset:0;width:100%;height:100%;border:0"
           allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
       </div>
-      <figcaption>"Brain Robotics Interface", video do Quân đội Úc đăng trên YouTube (tiếng Anh).</figcaption>
+      <figcaption>Video "Brain Robotics Interface" do Quân đội Australia đăng tải trên YouTube (tiếng Anh).</figcaption>
     </figure>
   </section>
 
   <section id="publications">
-    <h2>Bài báo liên quan</h2>
+    <h2>Công bố liên quan</h2>
     <ul class="pubs">
       <li class="pub">
         <div class="title">Design and Quantitative Evaluation of an Embedded EEG Instrumentation Platform for Real-Time SSVEP Decoding</div>
@@ -145,7 +147,7 @@
 
 <footer>
   <div class="container">© 2026 Trần Xuân Thế · <a href="../../">Trang chủ</a> · <a href="../../../projects/bri/">English</a> ·
-    Bố cục theo mẫu <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a></div>
+    Bố cục dựa trên mẫu <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a></div>
 </footer>
 </body>
 </html>

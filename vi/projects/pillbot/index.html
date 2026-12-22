@@ -29,17 +29,16 @@
     </ul>
   </div>
 </nav>
-
 <div class="container narrow">
   <div class="proj-hero">
     <h1>PillBot VMU-PB1: Viên nang nội soi tự bơi</h1>
-    <div class="sub">Thiết kế một robot nuốt được bằng công cụ của ngành kiến trúc tàu thủy</div>
+    <div class="sub">Thiết kế robot nuốt được theo phương pháp của ngành kiến trúc tàu thủy</div>
     <div class="authors"><a href="../../">TS. Trần Xuân Thế</a></div>
     <div class="affil">Viện Cơ khí, Trường Đại học Hàng hải Việt Nam</div>
     <div class="btns">
       <a class="btn" href="#video"><i class="fa-brands fa-youtube"></i> Video</a>
       <span class="btn off" title="Đang chuẩn bị"><i class="fa-solid fa-file-pdf"></i> Bài báo (đang chuẩn bị)</span>
-      <span class="btn off" title="Sẽ công bố cùng bài báo"><i class="fa-brands fa-github"></i> Mã nguồn (sắp có)</span>
+      <span class="btn off" title="Sẽ công bố cùng bài báo"><i class="fa-brands fa-github"></i> Mã nguồn (sắp công bố)</span>
       <a class="btn" href="../../../projects/pillbot/"><i class="fa-solid fa-language"></i> English</a>
       <a class="btn" href="../../#projects"><i class="fa-solid fa-house"></i> Tất cả dự án</a>
     </div>
@@ -52,51 +51,53 @@
       <source src="../../../static/videos/pillbot/stomach_survey.mp4" type="video/mp4">
     </video>
   </div>
-  <p class="caption">Khảo sát dạ dày (S2). Bên trái: viên nang (màu xanh) bơi trong mô hình dạ dày chứa đầy nước; đường màu đen là
-    quỹ đạo, các quả cầu đỏ là polyp giả lập. Bên phải: ảnh giả lập từ camera trước. Bộ đếm cho biết tỷ lệ niêm mạc đã được quan
-    sát. Chữ trong video là tiếng Anh.</p>
+  <p class="caption">Khảo sát dạ dày (kịch bản S2). Bên trái: viên nang (màu xanh) di chuyển trong mô hình dạ dày chứa đầy nước; đường màu
+    đen là quỹ đạo, các khối cầu màu đỏ là polyp giả lập. Bên phải: hình ảnh giả lập từ camera trước. Bộ đếm thể hiện tỷ lệ diện tích
+    niêm mạc đã được quan sát. Chú thích trong video bằng tiếng Anh.</p>
 </div>
 
 <div class="container narrow">
   <section>
     <h2>Tổng quan</h2>
     <p class="lead">
-      Nội soi viên nang hiện nay là thụ động: viên nang đi theo trọng lực và nhu động ruột, nên có những vùng thành dạ dày không
-      bao giờ được nhìn thấy. VMU-PB1 là viên nang tự điều hướng. Nó có lực nổi trung hòa trong dung dịch uống được làm đầy dạ dày,
-      bơi bằng bốn chân vịt siêu nhỏ đặt trong ống, ghi hình bằng một camera trước và một camera sau, và đánh dấu các vùng nghi có polyp.
+      Nội soi viên nang hiện nay là phương pháp thụ động: viên nang di chuyển theo trọng lực và nhu động của ống tiêu hóa, do đó một số
+      vùng thành dạ dày không được quan sát. VMU-PB1 là viên nang có khả năng tự điều hướng. Viên nang có lực nổi trung hòa trong dung
+      dịch uống được bơm đầy dạ dày, di chuyển nhờ bốn chân vịt vi mô có ống đạo lưu, ghi hình bằng một camera trước và một camera sau,
+      đồng thời đánh dấu các vị trí nghi có polyp.
     </p>
     <p class="lead">
-      Với đường kính 13 mm, viên nang là một con tàu rất nhỏ, và chúng tôi thiết kế nó như một con tàu: thủy tĩnh và ổn định, chọn
-      chân vịt và ống đạo lưu, các đạo hàm thủy động điều động và ổn định hướng đi. Mô hình CAD dựng trong SolidCraft, động lực học
-      chạy trên mô hình phương tiện thủy kiểu Fossen viết bằng Python, và các cảnh được kết xuất bằng PyVista.
+      Với đường kính 13 mm, viên nang có thể được xem như một con tàu kích thước rất nhỏ và được thiết kế theo đúng cách tiếp cận đó:
+      tính toán thủy tĩnh và ổn định, tính chọn chân vịt và ống đạo lưu, xác định các đạo hàm thủy động điều động và đánh giá tính ổn
+      định hướng đi. Mô hình CAD được xây dựng trong SolidCraft, động lực học được mô phỏng bằng mô hình phương tiện thủy dạng Fossen
+      viết bằng Python, và các cảnh mô phỏng được kết xuất bằng PyVista.
     </p>
     <div class="facts">
-      <div class="fact"><b>Ø13 × 31,5 mm</b><span>kích thước bao viên nang</span></div>
-      <div class="fact"><b>3,32 g</b><span>nổi trung hòa ở 1006 kg/m³</span></div>
-      <div class="fact"><b>4 × Ø3,8 mm</b><span>chân vịt trong ống, từng cặp quay ngược chiều</span></div>
-      <div class="fact"><b>2 camera</b><span>trước và sau, LED trắng / 415 nm</span></div>
+      <div class="fact"><b>Ø13 × 31,5 mm</b><span>kích thước bao của viên nang</span></div>
+      <div class="fact"><b>3,32 g</b><span>lực nổi trung hòa ở 1006 kg/m³</span></div>
+      <div class="fact"><b>4 × Ø3,8 mm</b><span>chân vịt có ống đạo lưu, quay ngược chiều theo cặp</span></div>
+      <div class="fact"><b>2 camera</b><span>trước và sau, đèn LED trắng / 415 nm</span></div>
     </div>
   </section>
 
   <section>
     <h2>Thiết kế</h2>
     <div class="fig-grid">
-      <figure class="fig"><img src="../../../static/images/pillbot/exterior.jpg" alt="Bên ngoài PillBot" loading="lazy">
-        <figcaption>Bên ngoài: vòm trong suốt với camera trước.</figcaption></figure>
-      <figure class="fig"><img src="../../../static/images/pillbot/interior.jpg" alt="Bên trong PillBot" loading="lazy">
+      <figure class="fig"><img src="../../../static/images/pillbot/exterior.jpg" alt="Hình dáng bên ngoài PillBot" loading="lazy">
+        <figcaption>Hình dáng bên ngoài: vòm trong suốt bảo vệ camera trước.</figcaption></figure>
+      <figure class="fig"><img src="../../../static/images/pillbot/interior.jpg" alt="Bố trí bên trong PillBot" loading="lazy">
         <figcaption>Bố trí bên trong: bo mạch camera, mạch điện tử, pin và nam châm.</figcaption></figure>
-      <figure class="fig"><img src="../../../static/images/pillbot/tail.jpg" alt="Đuôi PillBot với bốn chân vịt trong ống" loading="lazy">
-        <figcaption>Đuôi hình côn với bốn chân vịt trong ống.</figcaption></figure>
+      <figure class="fig"><img src="../../../static/images/pillbot/tail.jpg" alt="Phần đuôi PillBot với bốn chân vịt" loading="lazy">
+        <figcaption>Phần đuôi dạng côn với bốn chân vịt có ống đạo lưu.</figcaption></figure>
       <figure class="fig"><img src="../../../static/images/pillbot/section.jpg" alt="Mặt cắt dọc PillBot" loading="lazy">
-        <figcaption>Mặt cắt dọc qua viên nang.</figcaption></figure>
+        <figcaption>Mặt cắt dọc viên nang.</figcaption></figure>
     </div>
     <ul class="clean">
-      <li><b>Thủy tĩnh.</b> Trọng tâm nằm dưới tâm nổi trên cùng một mặt cắt ngang, nên viên nang nổi cân bằng và tự hồi phục khi
-          lắc ngang; dằn mũi và dằn đáy được giải trực tiếp trong mô hình CAD.</li>
-      <li><b>Đẩy.</b> Bốn chân vịt có trục song song với trục viên nang, đặt chìm trong các ống ở đuôi côn và quay ngược chiều
-          theo từng cặp, cho phép điều khiển tiến, quay hướng và chúc ngóc mà không sinh mô-men lắc ngang.</li>
-      <li><b>Nam châm.</b> Nam châm NdFeB bên trong dùng để định vị, để neo giữ, và để kéo viên nang bằng nam châm bên ngoài ở những
-          đoạn chân vịt không hoạt động được.</li>
+      <li><b>Thủy tĩnh.</b> Trọng tâm nằm thấp hơn tâm nổi trên cùng một mặt cắt ngang, nhờ đó viên nang nổi cân bằng và tự phục hồi khi
+          nghiêng ngang; khối lượng dằn ở mũi và đáy được xác định trực tiếp trên mô hình CAD.</li>
+      <li><b>Hệ thống đẩy.</b> Bốn chân vịt có trục song song với trục viên nang, đặt chìm trong các ống ở phần đuôi côn và quay ngược chiều
+          theo từng cặp, cho phép điều khiển chuyển động tiến, quay hướng và chúi mà không sinh mô-men lắc ngang.</li>
+      <li><b>Nam châm.</b> Nam châm NdFeB bên trong được sử dụng để định vị, neo giữ viên nang, và để kéo viên nang bằng nam châm đặt bên
+          ngoài cơ thể tại những đoạn chân vịt không phát huy tác dụng.</li>
     </ul>
   </section>
 
@@ -105,27 +106,28 @@
     <table class="results">
       <tr><th>Kịch bản</th><th>Kết quả</th></tr>
       <tr><td>Khảo sát dạ dày (S2)</td>
-          <td>Khi lực nổi trung hòa, viên nang quan sát được toàn bộ bề mặt niêm mạc trong mô hình và tìm thấy cả 4 polyp giả lập.
-              Chỉ cần chênh lệch khối lượng riêng 1 kg/m³ là diện tích quan sát được giảm còn 57 %, nên cần thêm chân vịt đứng
-              hoặc cơ cấu thay đổi lực nổi.</td></tr>
+          <td>Khi lực nổi trung hòa, viên nang quan sát được toàn bộ bề mặt niêm mạc trong mô hình và phát hiện cả 4 polyp giả lập.
+              Chỉ cần chênh lệch khối lượng riêng 1 kg/m³, diện tích quan sát được giảm còn 57 %; do đó cần bổ sung chân vịt theo
+              phương thẳng đứng hoặc cơ cấu điều chỉnh lực nổi.</td></tr>
       <tr><td>Ruột non (S3)</td>
-          <td>Chân vịt không có tác dụng trong lòng ruột xẹp. Chỉ nhờ nhu động thì viên nang không tiến được (−0,5 mm/s);
-              kéo bằng nam châm bên ngoài đạt 4,9 mm/s.</td></tr>
+          <td>Chân vịt không phát huy tác dụng trong lòng ruột xẹp. Khi chỉ chịu tác động của nhu động ruột, viên nang không tiến được
+              (−0,5 mm/s); khi được kéo bằng nam châm bên ngoài, vận tốc đạt 4,9 mm/s.</td></tr>
       <tr><td>Đại tràng (S4)</td>
-          <td>Đi được 282 mm trong 23 s; camera trước tìm thấy cả 4 polyp giả lập đặt sau và giữa các nếp đại tràng.</td></tr>
+          <td>Viên nang di chuyển được 282 mm trong 23 s; camera trước phát hiện cả 4 polyp giả lập đặt phía sau và giữa các nếp gấp
+              đại tràng.</td></tr>
       <tr><td>Ổn định hướng đi</td>
-          <td>Mô-men Munk làm bộ điều khiển hướng với hệ số cố định mất ổn định khi vận tốc vượt khoảng 55 mm/s, nên hệ số điều
-              khiển phải thay đổi theo vận tốc.</td></tr>
+          <td>Mô-men Munk làm bộ điều khiển hướng với hệ số cố định mất ổn định khi vận tốc vượt quá khoảng 55 mm/s; vì vậy hệ số điều
+              khiển cần được thay đổi theo vận tốc.</td></tr>
     </table>
     <figure class="fig">
       <video controls muted loop playsinline preload="metadata" poster="../../../static/videos/pillbot/colon_poster.jpg">
         <source src="../../../static/videos/pillbot/colon.mp4" type="video/mp4">
       </video>
-      <figcaption>Chạy trong đại tràng (S4): viên nang đi qua các nếp đại tràng; khung bên phải là ảnh giả lập từ camera trước.</figcaption>
+      <figcaption>Mô phỏng trong đại tràng (S4): viên nang đi qua các nếp gấp đại tràng; khung bên phải là hình ảnh giả lập từ camera trước.</figcaption>
     </figure>
-    <div class="note"><b>Tình trạng.</b> Đang ở giai đoạn thiết kế và mô phỏng. Các hệ số thủy động, lực đẩy chân vịt ở số Reynolds
-      rất thấp và hằng số động cơ vẫn là giá trị ước lượng. Bước tiếp theo: CFD, thử lực kéo tại chỗ, mẫu thử Ø15 mm có dây, và
-      thử nghiệm trên mô hình phantom và mô dạ dày lợn ex vivo. Đây là mẫu nghiên cứu, không phải thiết bị y tế.</div>
+    <div class="note"><b>Tiến độ.</b> Dự án đang ở giai đoạn thiết kế và mô phỏng. Các hệ số thủy động, lực đẩy chân vịt ở số Reynolds rất
+      thấp và hằng số động cơ vẫn là giá trị ước lượng. Các bước tiếp theo gồm: mô phỏng CFD, thử lực đẩy tại chỗ, chế tạo mẫu thử có dây
+      đường kính 15 mm, và thử nghiệm trên mô hình phantom và mô dạ dày lợn ex vivo. Đây là mẫu nghiên cứu, không phải thiết bị y tế.</div>
   </section>
 
   <section>
@@ -141,7 +143,7 @@
 
 <footer>
   <div class="container">© 2026 Trần Xuân Thế · <a href="../../">Trang chủ</a> · <a href="../../../projects/pillbot/">English</a> ·
-    Bố cục theo mẫu <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a></div>
+    Bố cục dựa trên mẫu <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a></div>
 </footer>
 </body>
 </html>

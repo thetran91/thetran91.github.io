@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TNM-1: Tàu ngầm mini kiểm tra đáy tàu và khảo sát luồng</title>
-  <meta name="description" content="TNM-1, tàu ngầm mini dài 1,4 m kiểm tra vỏ tàu và khảo sát luồng cảng. Thiết kế, mô phỏng 6 bậc tự do và video.">
+  <title>TNM-1: Tàu ngầm mini kiểm tra vỏ tàu và khảo sát luồng hàng hải</title>
+  <meta name="description" content="TNM-1, tàu ngầm mini dài 1,4 m kiểm tra vỏ tàu và khảo sát luồng hàng hải: thiết kế, mô phỏng động lực học 6 bậc tự do và video.">
   <meta property="og:image" content="https://thetran91.github.io/static/images/tnm-1/hull_inspection.jpg">
   <link rel="alternate" hreflang="en" href="https://thetran91.github.io/projects/tnm-1/">
   <link rel="icon" href="../../../static/images/profile.svg">
@@ -29,17 +29,16 @@
     </ul>
   </div>
 </nav>
-
 <div class="container narrow">
   <div class="proj-hero">
-    <h1>TNM-1: Tàu ngầm mini kiểm tra đáy tàu và khảo sát luồng</h1>
-    <div class="sub">Thiết kế ý tưởng và nghiên cứu mô phỏng 6 bậc tự do</div>
+    <h1>TNM-1: Tàu ngầm mini kiểm tra vỏ tàu và khảo sát luồng hàng hải</h1>
+    <div class="sub">Thiết kế ý tưởng và nghiên cứu mô phỏng động lực học 6 bậc tự do</div>
     <div class="authors"><a href="../../">TS. Trần Xuân Thế</a></div>
     <div class="affil">Viện Cơ khí, Trường Đại học Hàng hải Việt Nam</div>
     <div class="btns">
       <a class="btn" href="#video"><i class="fa-brands fa-youtube"></i> Video</a>
       <span class="btn off" title="Đang chuẩn bị"><i class="fa-solid fa-file-pdf"></i> Bài báo (đang chuẩn bị)</span>
-      <span class="btn off" title="Sẽ công bố cùng bài báo"><i class="fa-brands fa-github"></i> Mã nguồn (sắp có)</span>
+      <span class="btn off" title="Sẽ công bố cùng bài báo"><i class="fa-brands fa-github"></i> Mã nguồn (sắp công bố)</span>
       <a class="btn" href="../../../projects/tnm-1/"><i class="fa-solid fa-language"></i> English</a>
       <a class="btn" href="../../#projects"><i class="fa-solid fa-house"></i> Tất cả dự án</a>
     </div>
@@ -52,31 +51,32 @@
       <source src="../../../static/videos/tnm-1/tnm1_simulation.mp4" type="video/mp4">
     </video>
   </div>
-  <p class="caption">TNM-1 được thả xuống cạnh một tàu hàng dài 120 m, gập cột ăng-ten, lặn xuống dưới ky tàu, xoay vành cảm biến
-    hướng lên vỏ tàu và kiểm tra theo từng làn (S2), sau đó khảo sát một đoạn luồng có đáy cát gợn sóng ở chế độ AUV (S3).
-    Quỹ đạo được tính bằng mô hình Fossen 6 bậc tự do viết bằng Python và phát lại trong MuJoCo. Chữ trong video là tiếng Anh.</p>
+  <p class="caption">TNM-1 được thả xuống nước bên mạn một tàu hàng dài 120 m, gập cột ăng-ten, lặn xuống dưới đáy tàu, xoay vành cảm biến
+    hướng về phía vỏ tàu và kiểm tra lần lượt từng dải (kịch bản S2); sau đó khảo sát một đoạn luồng có đáy cát dạng sóng ở chế độ AUV
+    (kịch bản S3). Quỹ đạo được tính bằng mô hình Fossen 6 bậc tự do (Python) và tái hiện trong MuJoCo. Chú thích trong video bằng tiếng Anh.</p>
 </div>
 
 <div class="container narrow">
   <section>
     <h2>Tổng quan</h2>
     <p class="lead">
-      Vỏ tàu và luồng cảng cần được kiểm tra định kỳ: hà bám trên vỏ làm tăng tiêu hao nhiên liệu, còn bồi lắng làm thay đổi
-      độ sâu mà tàu có thể tin cậy. Hiện nay việc này do thợ lặn thực hiện, hoặc phải đưa tàu lên ụ, hoặc dùng tàu khảo sát cỡ
-      lớn. TNM-1 là phương tiện dài 1,4 m được thiết kế tại Trường Đại học Hàng hải Việt Nam để làm cả hai việc trên cùng một
-      nền tảng nhỏ. Dưới đáy tàu đang neo, nó hoạt động như một ROV có cáp, giữ khoảng cách cố định tới vỏ tàu. Ở vùng nước
-      thoáng, nó hoạt động như một AUV, tự chạy theo các tuyến khảo sát trên đáy luồng.
+      Vỏ tàu và luồng hàng hải cần được kiểm tra định kỳ: sinh vật bám trên vỏ làm tăng mức tiêu thụ nhiên liệu, còn bồi lắng làm thay
+      đổi độ sâu chạy tàu. Hiện nay, công việc này chủ yếu do thợ lặn thực hiện, hoặc đòi hỏi đưa tàu lên đà, hoặc sử dụng tàu khảo sát
+      cỡ lớn. TNM-1 là thiết bị lặn dài 1,4 m được thiết kế tại Trường Đại học Hàng hải Việt Nam nhằm thực hiện cả hai nhiệm vụ trên
+      cùng một nền tảng nhỏ gọn. Khi làm việc dưới đáy tàu đang neo đậu, thiết bị hoạt động như một ROV có cáp và duy trì khoảng cách
+      cố định tới vỏ tàu; ở vùng nước thoáng, thiết bị hoạt động như một AUV, tự hành theo các tuyến khảo sát trên đáy luồng.
     </p>
     <p class="lead">
-      Thiết kế được dựng thành mô hình CAD tham số trong SolidCraft. Khối lượng, lực nổi và bố trí chân vịt lấy từ mô hình CAD
-      được đưa vào mô hình điều động Fossen 6 bậc tự do viết bằng Python. Mô hình này dùng để chọn chân vịt và pin, và để thử
-      các luật dẫn đường và điều khiển trong dòng chảy và sóng. Video phát lại các quỹ đạo đó trong MuJoCo.
+      Thiết kế được xây dựng dưới dạng mô hình CAD tham số trong SolidCraft. Các thông số khối lượng, lực nổi và bố trí thiết bị đẩy
+      lấy từ mô hình CAD được đưa vào mô hình điều động Fossen 6 bậc tự do viết bằng Python. Mô hình này được dùng để tính chọn thiết bị
+      đẩy và pin, đồng thời kiểm chứng các luật dẫn đường và điều khiển trong điều kiện có dòng chảy và sóng. Video tái hiện các quỹ
+      đạo mô phỏng trong MuJoCo.
     </p>
     <div class="facts">
-      <div class="fact"><b>1,4 × 0,2 m</b><span>vỏ Myring kiểu ngập nước</span></div>
-      <div class="fact"><b>6 × T200</b><span>chân vịt, các cặp trong ống đặt đối nhau</span></div>
-      <div class="fact"><b>180°</b><span>vành cảm biến xoay (vỏ tàu / đáy biển)</span></div>
-      <div class="fact"><b>ROV + AUV</b><span>có cáp dưới đáy tàu, tự hành trong luồng</span></div>
+      <div class="fact"><b>1,4 × 0,2 m</b><span>vỏ dạng Myring, kiểu ngập nước</span></div>
+      <div class="fact"><b>6 × T200</b><span>thiết bị đẩy, các cặp trong ống bố trí đối xứng</span></div>
+      <div class="fact"><b>180°</b><span>vành cảm biến xoay (hướng vỏ tàu hoặc đáy)</span></div>
+      <div class="fact"><b>ROV + AUV</b><span>có cáp dưới đáy tàu, tự hành trên luồng</span></div>
     </div>
   </section>
 
@@ -84,42 +84,44 @@
     <h2>Thiết kế</h2>
     <figure class="fig">
       <img src="../../../static/images/tnm-1/hull_inspection.jpg" alt="TNM-1 dưới đáy tàu" loading="lazy">
-      <figcaption>Tư thế kiểm tra: vành cảm biến hướng lên tấm vỏ tàu giữa các sườn.</figcaption>
+      <figcaption>Tư thế kiểm tra: vành cảm biến hướng lên tôn vỏ tàu giữa các sườn.</figcaption>
     </figure>
     <div class="fig-grid">
       <figure class="fig"><img src="../../../static/images/tnm-1/overview.jpg" alt="Tổng thể TNM-1" loading="lazy">
-        <figcaption>Bố trí chung với cột ăng-ten dựng lên để thu GNSS và liên lạc vô tuyến trên mặt nước.</figcaption></figure>
-      <figure class="fig"><img src="../../../static/images/tnm-1/interior.jpg" alt="Bên trong TNM-1" loading="lazy">
-        <figcaption>Hình cắt bố trí bên trong vỏ ngập nước.</figcaption></figure>
-      <figure class="fig"><img src="../../../static/images/tnm-1/underside.jpg" alt="Mặt dưới TNM-1" loading="lazy">
-        <figcaption>Hình chiếu từ phía dưới.</figcaption></figure>
-      <figure class="fig"><img src="../../../static/images/tnm-1/stern.jpg" alt="Đuôi TNM-1" loading="lazy">
-        <figcaption>Phía đuôi với các chân vịt chính và cột ăng-ten.</figcaption></figure>
+        <figcaption>Bố trí chung, cột ăng-ten ở vị trí dựng để thu tín hiệu GNSS và liên lạc vô tuyến trên mặt nước.</figcaption></figure>
+      <figure class="fig"><img src="../../../static/images/tnm-1/interior.jpg" alt="Bố trí bên trong TNM-1" loading="lazy">
+        <figcaption>Hình cắt thể hiện bố trí bên trong vỏ ngập nước.</figcaption></figure>
+      <figure class="fig"><img src="../../../static/images/tnm-1/underside.jpg" alt="Hình chiếu từ dưới lên của TNM-1" loading="lazy">
+        <figcaption>Hình chiếu từ dưới lên.</figcaption></figure>
+      <figure class="fig"><img src="../../../static/images/tnm-1/stern.jpg" alt="Phần đuôi TNM-1" loading="lazy">
+        <figcaption>Phần đuôi với các thiết bị đẩy chính và cột ăng-ten.</figcaption></figure>
     </div>
     <ul class="clean">
-      <li><b>Giữ vị trí kiểu chong chóng gió.</b> Dưới đáy tàu, phương tiện quay mũi vào dòng chảy thay vì giữ một hướng cố định,
-          nhờ vậy giảm lực đẩy cần thiết để đứng yên.</li>
-      <li><b>Dẫn đường theo vỏ tàu.</b> Một DVL hướng lên đo khoảng cách và vận tốc tương đối so với vỏ tàu. Các đặc điểm trên vỏ
-          tàu cho điểm định vị ở nơi tín hiệu GNSS và định vị thủy âm bị che khuất.</li>
-      <li><b>Cột ăng-ten gập.</b> Cột dựng lên để thu GNSS, Wi-Fi và LTE khi ở mặt nước, và gập về phía sau trước khi lặn để không
-          chạm vỏ tàu và ít gây lắc ngang khi có dòng chảy ngang.</li>
+      <li><b>Giữ vị trí theo hướng dòng chảy.</b> Khi làm việc dưới đáy tàu, thiết bị tự xoay mũi ngược hướng dòng chảy thay vì duy trì
+          một hướng cố định, nhờ đó giảm lực đẩy cần thiết để giữ vị trí.</li>
+      <li><b>Dẫn đường tương đối theo vỏ tàu.</b> Thiết bị đo vận tốc Doppler (DVL) hướng lên xác định khoảng cách và vận tốc tương đối
+          so với vỏ tàu; các đặc điểm kết cấu trên vỏ được dùng làm mốc định vị tại khu vực tín hiệu GNSS và định vị thủy âm bị che chắn.</li>
+      <li><b>Cột ăng-ten gập.</b> Cột ăng-ten được dựng lên để thu GNSS, Wi-Fi và LTE khi nổi trên mặt nước, và gập về phía đuôi trước
+          khi lặn để tránh va chạm với vỏ tàu và giảm mô-men lắc ngang khi có dòng chảy ngang.</li>
     </ul>
   </section>
 
   <section>
     <h2>Kết quả mô phỏng</h2>
-    <p>Kết quả ở giai đoạn thiết kế từ mô hình 6 bậc tự do. Các hệ số thủy động mới được ước lượng, chưa đo thực nghiệm.</p>
+    <p>Các kết quả dưới đây thu được ở giai đoạn thiết kế từ mô hình 6 bậc tự do. Các hệ số thủy động hiện là giá trị ước lượng,
+       chưa được xác định bằng thực nghiệm.</p>
     <table class="results">
       <tr><th>Kịch bản</th><th>Điều kiện</th><th>Kết quả</th></tr>
-      <tr><td>S1 giữ vị trí</td><td>dòng chảy đều tăng dần</td>
-          <td>Ở chế độ giữ hướng cố định, mất vị trí khi dòng đạt 0,95 m/s; chế độ chong chóng gió giữ được vị trí tới ít nhất 1,3 m/s.</td></tr>
-      <tr><td>S2 kiểm tra vỏ tàu (ROV)</td><td>13 làn × 20 m, dòng 0,4 m/s từ phía mũi, sóng H<sub>s</sub> 0,8 m</td>
-          <td>Camera phủ 97 % diện tích, sai số khoảng cách tới vỏ 12 mm RMS, sai số vị trí ≤ 0,45 m, tiêu thụ 25 Wh trong 15,5 phút.</td></tr>
-      <tr><td>S3 khảo sát luồng (AUV)</td><td>3 tuyến × 300 m, dòng 0,6 m/s lệch 14° so với trục luồng, đáy cát gợn sóng</td>
-          <td>Sai số lệch tuyến 0,64 m RMS, sai số độ cao trên đáy 0,42 m RMS, tiêu thụ 49 Wh trong 16 phút.</td></tr>
+      <tr><td>S1: giữ vị trí</td><td>dòng chảy đều, vận tốc tăng dần</td>
+          <td>Ở chế độ giữ hướng cố định, thiết bị mất vị trí khi vận tốc dòng chảy đạt 0,95 m/s; ở chế độ xoay theo dòng chảy, thiết bị
+              giữ được vị trí đến ít nhất 1,3 m/s.</td></tr>
+      <tr><td>S2: kiểm tra vỏ tàu (ROV)</td><td>13 dải × 20 m, dòng chảy 0,4 m/s từ phía mũi, sóng H<sub>s</sub> = 0,8 m</td>
+          <td>Độ phủ camera 97 %, sai số khoảng cách tới vỏ 12 mm (RMS), sai số vị trí ≤ 0,45 m, năng lượng tiêu thụ 25 Wh trong 15,5 phút.</td></tr>
+      <tr><td>S3: khảo sát luồng (AUV)</td><td>3 tuyến × 300 m, dòng chảy 0,6 m/s lệch 14° so với trục luồng, đáy cát dạng sóng</td>
+          <td>Sai số lệch tuyến 0,64 m (RMS), sai số độ cao so với đáy 0,42 m (RMS), năng lượng tiêu thụ 49 Wh trong 16 phút.</td></tr>
     </table>
-    <div class="note"><b>Bước tiếp theo.</b> Thử nghiệm trong bể thử mô hình của VMU, nơi xe kéo tạo ra dòng chảy tương đối đều và
-      cho giá trị chuẩn để đánh giá khả năng giữ vị trí, sau đó chế tạo mẫu thử đầu tiên.</div>
+    <div class="note"><b>Bước tiếp theo.</b> Thử nghiệm tại bể thử mô hình của VMU, trong đó xe kéo tạo dòng chảy tương đối đều và cung cấp
+      giá trị chuẩn để đánh giá khả năng giữ vị trí; sau đó chế tạo mẫu thử đầu tiên.</div>
   </section>
 
   <section>
@@ -135,7 +137,7 @@
 
 <footer>
   <div class="container">© 2026 Trần Xuân Thế · <a href="../../">Trang chủ</a> · <a href="../../../projects/tnm-1/">English</a> ·
-    Bố cục theo mẫu <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a></div>
+    Bố cục dựa trên mẫu <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a></div>
 </footer>
 </body>
 </html>
